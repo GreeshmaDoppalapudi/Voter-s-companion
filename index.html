@@ -1,0 +1,2917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voter's Companion — a nonpartisan ballot explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f0;
+    --surface: #ffffff;
+    --surface-2: #f3efe5;
+    --surface-3: #ebe6d8;
+    --ink: #1a1a1a;
+    --ink-2: #5a5852;
+    --ink-3: #918d83;
+    --border: #e6e1d2;
+    --border-2: #d4ceba;
+    --brand: #2c5d4f;
+    --brand-soft: #d4e3dc;
+    --brand-deep: #1f4339;
+    --accent: #e07856;
+    --accent-soft: #fbe1d7;
+    --accent-deep: #c4603e;
+    --highlight: #f5b942;
+    --highlight-soft: #fcecc8;
+    --success: #4a8a5e;
+    --success-bg: #dceadc;
+    --danger: #c44545;
+    --danger-bg: #f8dcdc;
+    --info: #5573a6;
+    --info-bg: #dde6f2;
+    --serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --shadow-sm: 0 1px 2px rgba(26,26,26,0.04), 0 1px 3px rgba(26,26,26,0.06);
+    --shadow-md: 0 4px 12px rgba(26,26,26,0.08);
+    --shadow-lg: 0 10px 30px rgba(26,26,26,0.12);
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  /* ===== NAV ===== */
+  nav.top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250, 247, 240, 0.9);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-family: var(--serif); font-weight: 600; font-size: 20px;
+    letter-spacing: -0.01em; cursor: pointer; color: var(--ink);
+    text-decoration: none; display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand .seal {
+    display: inline-flex; width: 28px; height: 28px;
+    border-radius: 999px; background: var(--brand); color: white;
+    align-items: center; justify-content: center; font-size: 14px;
+    font-family: var(--serif); font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+  .nav-link {
+    font-family: var(--sans); font-size: 14px; font-weight: 500;
+    color: var(--ink-2); text-decoration: none;
+    padding: 8px 14px; border-radius: var(--r-sm);
+    cursor: pointer; background: none; border: none;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover { color: var(--brand); background: var(--surface-2); }
+  .nav-link.active { color: var(--brand); background: var(--brand-soft); font-weight: 600; }
+  .mobile-menu-btn {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    padding: 8px 14px; font-family: var(--sans); font-size: 13px; font-weight: 500;
+    cursor: pointer; color: var(--ink); border-radius: var(--r-sm);
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 8px; }
+    .nav-links.open { display: flex; }
+    .nav-link { padding: 12px; text-align: left; width: 100%; border-radius: 0; }
+    .nav-link.active { background: var(--brand-soft); }
+    .mobile-menu-btn { display: block; }
+  }
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 1080px; margin: 0 auto;
+    padding: 56px 28px 96px;
+  }
+  @media (min-width: 700px) { .container { padding: 72px 40px 120px; } }
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  /* ===== TYPOGRAPHY ===== */
+  .kicker {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1.display {
+    font-family: var(--serif); font-weight: 500; font-size: 44px;
+    line-height: 1.05; letter-spacing: -0.022em; margin-bottom: 18px; color: var(--ink);
+  }
+  @media (min-width: 700px) { h1.display { font-size: 56px; } }
+  h1.display em { font-style: italic; color: var(--brand); font-weight: 400; }
+  h1.display .accent { color: var(--accent); font-style: italic; }
+  .deck {
+    font-family: var(--serif); font-size: 20px; line-height: 1.45;
+    color: var(--ink-2); margin-bottom: 32px; font-weight: 400; max-width: 680px;
+  }
+  h2 {
+    font-family: var(--serif); font-weight: 500; font-size: 30px;
+    line-height: 1.15; letter-spacing: -0.018em; margin-bottom: 14px; color: var(--ink);
+  }
+  @media (min-width: 700px) { h2 { font-size: 36px; } }
+  h2 em { font-style: italic; color: var(--brand); }
+  h3 {
+    font-family: var(--serif); font-weight: 500; font-size: 22px;
+    line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 8px;
+  }
+  /* ===== BUTTONS ===== */
+  .btn, button.primary, button.secondary, .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; font-family: var(--sans); font-size: 15px; font-weight: 600;
+    padding: 12px 22px; min-height: 44px; cursor: pointer;
+    border-radius: var(--r-sm); border: 1px solid transparent;
+    transition: all 0.15s ease; text-decoration: none;
+  }
+  .btn-primary, button.primary {
+    background: var(--brand); color: white; border-color: var(--brand);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover, button.primary:hover {
+    background: var(--brand-deep); border-color: var(--brand-deep);
+    box-shadow: var(--shadow-md); transform: translateY(-1px);
+  }
+  button.primary.large { padding: 16px 28px; font-size: 16px; min-height: 52px; }
+  button.primary.oxblood, .btn-accent { background: var(--accent); border-color: var(--accent); }
+  button.primary.oxblood:hover, .btn-accent:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+  button.secondary, .btn-secondary {
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  }
+  button.secondary:hover, .btn-secondary:hover {
+    background: var(--surface-2); border-color: var(--border-2);
+  }
+  .action-bar { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  /* ===== DASHBOARD (HOME PAGE) ===== */
+  .dashboard-hero {
+    margin-bottom: 36px;
+  }
+  .dashboard-hero h1 {
+    font-family: var(--serif); font-weight: 500; font-size: 40px;
+    line-height: 1.1; letter-spacing: -0.022em; margin-bottom: 10px;
+    color: var(--ink);
+  }
+  @media (min-width: 700px) { .dashboard-hero h1 { font-size: 48px; } }
+  .dashboard-hero h1 em { font-style: italic; color: var(--brand); font-weight: 400; }
+  .dashboard-hero .sub {
+    font-family: var(--serif); font-size: 18px; color: var(--ink-2);
+    line-height: 1.5; max-width: 580px;
+  }
+  .status-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px;
+  }
+  @media (min-width: 600px) { .status-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .status-grid { grid-template-columns: repeat(4, 1fr); } }
+  .status-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    text-align: left; cursor: pointer; font-family: inherit; color: inherit;
+    transition: all 0.15s ease;
+  }
+  .status-card:hover {
+    transform: translateY(-2px); box-shadow: var(--shadow-md);
+    border-color: var(--brand-soft);
+  }
+  .status-card .status-label {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .status-card .status-value {
+    font-family: var(--serif); font-weight: 500; font-size: 26px;
+    color: var(--ink); line-height: 1.1; margin-bottom: 8px;
+  }
+  .status-card .status-frac { color: var(--ink-3); font-size: 18px; font-weight: 400; }
+  .status-card .status-meta {
+    font-family: var(--sans); font-size: 13px; color: var(--brand);
+    font-weight: 500;
+  }
+  .status-card .status-bar {
+    height: 6px; background: var(--surface-2); border-radius: 999px;
+    overflow: hidden; margin-top: 4px;
+  }
+  .status-card .status-bar-fill {
+    height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.4s;
+  }
+  .next-step-card {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+    color: white; border-radius: var(--r-lg); padding: 32px 36px;
+    margin-bottom: 48px; box-shadow: var(--shadow-md);
+    position: relative; overflow: hidden;
+  }
+  .next-step-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px; border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+  }
+  .next-step-card .ns-label {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75;
+    margin-bottom: 8px; position: relative;
+  }
+  .next-step-card .ns-title {
+    font-family: var(--serif); font-weight: 500; font-size: 28px;
+    line-height: 1.2; margin-bottom: 8px; color: white; position: relative;
+    letter-spacing: -0.018em;
+  }
+  @media (min-width: 700px) { .next-step-card .ns-title { font-size: 32px; } }
+  .next-step-card .ns-desc {
+    font-family: var(--serif); font-size: 17px; color: rgba(255,255,255,0.85);
+    line-height: 1.5; max-width: 520px; margin-bottom: 22px; position: relative;
+  }
+  .next-step-card .btn {
+    background: white; color: var(--brand); border-color: white;
+    position: relative; box-shadow: var(--shadow-sm);
+  }
+  .next-step-card .btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+
+  /* ===== PROP CARDS (ballot grid) ===== */
+  .prop-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 24px 0; }
+  @media (min-width: 600px) { .prop-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .prop-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .prop-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 22px 24px;
+    box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.15s ease;
+    text-align: left; font-family: inherit; color: inherit; position: relative;
+  }
+  .prop-card:hover {
+    transform: translateY(-2px); box-shadow: var(--shadow-md);
+    border-color: var(--brand-soft);
+  }
+  .prop-card .prop-number {
+    font-family: var(--sans); font-weight: 700; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .prop-card h3 {
+    font-family: var(--serif); font-weight: 500; font-size: 18px;
+    line-height: 1.3; margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .prop-card p {
+    font-family: var(--sans); font-size: 14px; color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .prop-card .topic-tag {
+    display: inline-block; background: var(--surface-2); color: var(--ink-2);
+    font-family: var(--sans); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.04em; padding: 3px 10px; border-radius: 999px; margin-top: 12px;
+  }
+  .prop-card .progress-marker {
+    position: absolute; top: 16px; right: 16px;
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    color: var(--ink-3);
+  }
+  .prop-card.reviewed .progress-marker { color: var(--success); }
+  .prop-card.confused .progress-marker { color: var(--highlight); }
+  .prop-card .lean-marker {
+    position: absolute; bottom: 16px; right: 16px;
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em; padding: 3px 10px; border-radius: 999px;
+  }
+  .prop-card .lean-marker.yes { background: var(--success-bg); color: var(--success); }
+  .prop-card .lean-marker.no { background: var(--accent-soft); color: var(--accent-deep); }
+  .prop-card .lean-marker.unsure { background: var(--highlight-soft); color: var(--brand-deep); }
+  .prop-card.is-priority { border: 2px solid var(--accent); }
+  .prop-card.is-priority::before {
+    content: '★ for you'; position: absolute; top: 14px; right: 14px;
+    font-family: var(--sans); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+  }
+  .prop-card.is-priority .progress-marker { top: 30px; }
+  .affects-you-badge {
+    display: inline-block; background: var(--brand-soft); color: var(--brand);
+    font-family: var(--sans); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.04em; padding: 2px 8px; margin-top: 6px; margin-right: 4px;
+    border-radius: 999px;
+  }
+  /* ===== PROP DETAIL ===== */
+  .prop-header {
+    border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 28px;
+  }
+  .prop-header .prop-num-big {
+    font-family: var(--sans); font-weight: 700; font-size: 12px;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .prop-header h1 {
+    font-family: var(--serif); font-weight: 500; font-size: 32px;
+    line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px;
+  }
+  @media (min-width: 700px) { .prop-header h1 { font-size: 38px; } }
+  .prop-meta {
+    display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--sans);
+    font-size: 14px; color: var(--ink-2); margin-top: 8px;
+  }
+  .prop-meta-item strong {
+    display: block; font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; font-weight: 600;
+  }
+  /* Source + plain-english + tell-more boxes */
+  .source-text-box {
+    background: var(--surface-2); border-radius: var(--r-md);
+    padding: 22px 26px; margin-bottom: 20px; border-left: 4px solid var(--highlight);
+  }
+  .source-text-box .label {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-deep);
+    margin-bottom: 10px;
+  }
+  .source-text-box .text { font-family: var(--serif); font-size: 16px; line-height: 1.65; color: var(--ink); }
+  .source-text-box .citation { font-family: var(--sans); font-style: italic; font-size: 13px; color: var(--ink-3); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .plain-english-box {
+    background: var(--surface); border: 1px solid var(--brand-soft);
+    border-left: 4px solid var(--brand); border-radius: var(--r-md);
+    padding: 22px 26px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+  }
+  .plain-english-box .label {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .plain-english-box .label .ai-tag, .ai-tag {
+    background: var(--brand); color: white; padding: 2px 8px;
+    font-size: 10px; border-radius: 999px; font-weight: 700;
+  }
+  .plain-english-box .text { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; }
+  .partisan-flag { background: var(--accent-soft); border-radius: var(--r-sm); padding: 12px 16px; margin-top: 14px; font-family: var(--sans); font-size: 14px; color: var(--accent-deep); line-height: 1.5; }
+  .tell-more-box {
+    background: var(--highlight-soft); border-radius: var(--r-md);
+    border-left: 4px solid var(--highlight); padding: 22px 26px; margin-bottom: 20px;
+  }
+  .tell-more-box .label {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-deep);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .tell-more-box .label .ai-tag { background: var(--brand-deep); color: white; }
+  .tell-more-box .text { font-family: var(--serif); font-size: 16px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; }
+  /* Both sides preview & full */
+  .both-sides-preview { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+  @media (min-width: 700px) { .both-sides-preview { grid-template-columns: 1fr 1fr; gap: 14px; } }
+  .preview-col {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 18px 22px; box-shadow: var(--shadow-sm);
+  }
+  .preview-col.support { border-left: 4px solid var(--success); }
+  .preview-col.oppose { border-left: 4px solid var(--accent); }
+  .preview-col .label { font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .preview-col.support .label { color: var(--success); }
+  .preview-col.oppose .label { color: var(--accent-deep); }
+  .preview-col .text { font-family: var(--serif); font-size: 14px; line-height: 1.55; color: var(--ink); }
+  .preview-col .more-link { display: inline-block; margin-top: 10px; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--brand); cursor: pointer; background: none; border: none; padding: 0; }
+  .preview-col .more-link:hover { color: var(--accent); }
+  .arguments { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
+  @media (min-width: 700px) { .arguments { grid-template-columns: 1fr 1fr; } }
+  .arg-col {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 22px 26px; box-shadow: var(--shadow-sm);
+  }
+  .arg-col.support { border-left: 4px solid var(--success); }
+  .arg-col.oppose { border-left: 4px solid var(--accent); }
+  .arg-col .label { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .arg-col.support .label { color: var(--success); }
+  .arg-col.oppose .label { color: var(--accent-deep); }
+  .arg-col .text { font-family: var(--serif); font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .arg-col .who { font-family: var(--sans); font-style: italic; font-size: 13px; color: var(--ink-3); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  /* Lean section */
+  .lean-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 4px solid var(--brand); border-radius: var(--r-md);
+    padding: 20px 26px; margin: 20px 0; box-shadow: var(--shadow-sm);
+  }
+  .lean-section .label { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+  .lean-section .lean-prompt { font-family: var(--serif); font-size: 17px; line-height: 1.4; color: var(--ink); margin-bottom: 14px; }
+  .lean-section .lean-prompt em { font-style: italic; color: var(--brand); }
+  .lean-buttons { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .lean-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--ink); padding: 10px 22px; cursor: pointer; font-size: 14px;
+    font-family: inherit; font-weight: 600; min-height: 42px; border-radius: 999px;
+    transition: all 0.15s;
+  }
+  .lean-btn:hover { background: var(--surface-2); border-color: var(--border-2); }
+  .lean-btn.selected.yes { background: var(--success); color: white; border-color: var(--success); }
+  .lean-btn.selected.no { background: var(--accent); color: white; border-color: var(--accent); }
+  .lean-btn.selected.unsure { background: var(--highlight); color: var(--ink); border-color: var(--highlight); }
+  .lean-btn.clear { background: none; border: none; color: var(--ink-3); text-decoration: underline; font-size: 13px; padding: 4px 8px; min-height: auto; font-weight: 500; }
+  .lean-btn.clear:hover { color: var(--accent); background: none; }
+  .lean-note { font-family: var(--sans); font-style: italic; font-size: 12px; color: var(--ink-3); margin-top: 12px; }
+  /* Progress buttons */
+  .progress-buttons {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0;
+    padding: 18px 22px; background: var(--surface-2); border-radius: var(--r-md);
+    align-items: center;
+  }
+  .progress-buttons .label { width: 100%; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+  .progress-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+    padding: 8px 14px; cursor: pointer; font-size: 14px; font-family: inherit;
+    font-weight: 500; transition: all 0.15s; min-height: 38px; border-radius: var(--r-sm);
+  }
+  .progress-btn:hover { background: var(--brand-soft); border-color: var(--brand); }
+  .progress-btn.selected.got-it { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .progress-btn.selected.confused { background: var(--highlight-soft); border-color: var(--highlight); color: var(--brand-deep); }
+  .progress-btn.selected.tell-more { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .progress-btn.clear-prop { background: none; border: none; color: var(--ink-3); font-size: 13px; text-decoration: underline; padding: 4px 8px; min-height: auto; }
+  .progress-btn.clear-prop:hover { color: var(--accent); background: none; }
+  /* Outcome */
+  .outcome-reveal { margin: 20px 0; }
+  .outcome-reveal button.toggle {
+    background: var(--surface); border: 1px solid var(--border); padding: 10px 18px;
+    cursor: pointer; font-family: var(--sans); font-size: 14px; font-weight: 500;
+    color: var(--ink); border-radius: var(--r-sm);
+  }
+  .outcome-reveal button.toggle:hover { background: var(--surface-2); border-color: var(--border-2); }
+  .outcome-card { margin-top: 12px; padding: 18px 22px; border-radius: var(--r-md); border: 1px solid var(--border); display: none; }
+  .outcome-card.passed { background: var(--success-bg); border-left: 4px solid var(--success); }
+  .outcome-card.failed { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .outcome-card.shown { display: block; }
+  .outcome-card .outcome-label { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .outcome-card.passed .outcome-label { color: var(--success); }
+  .outcome-card.failed .outcome-label { color: var(--accent-deep); }
+  .outcome-card .outcome-text { font-family: var(--serif); font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .outcome-card .vote-share { font-family: var(--sans); font-weight: 600; font-size: 16px; margin-top: 6px; }
+
+  /* ===== TABS ===== */
+  .tab-wrap { position: relative; }
+  .tab-bar {
+    display: flex; gap: 4px; margin: 24px 0 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 12px 16px; font-family: var(--sans); font-size: 14px; font-weight: 600;
+    cursor: pointer; color: var(--ink-3); border-radius: 0;
+    margin-bottom: -1px; white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--ink); background: var(--surface-2); }
+  .tab-btn.active { color: var(--brand); border-bottom-color: var(--accent); }
+  .tab-content { display: none; padding-top: 24px; animation: fadeIn 0.25s ease-out; }
+  .tab-content.active { display: block; }
+  /* ===== PROGRESS STRIP ===== */
+  .prop-progress-strip { display: flex; gap: 4px; margin: 16px 0 8px; }
+  .strip-cell {
+    flex: 1; height: 6px; background: var(--surface-2); border-radius: 999px;
+    cursor: pointer; transition: background 0.15s; border: none;
+  }
+  .strip-cell:hover { background: var(--surface-3); }
+  .strip-cell.current { background: var(--accent); }
+  .strip-cell.got-it { background: var(--success); }
+  .strip-cell.confused { background: var(--highlight); }
+  .strip-cell.tell-more { background: var(--brand); }
+  .strip-legend {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;
+    font-family: var(--sans); font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em;
+  }
+  .strip-legend .key { display: inline-flex; align-items: center; gap: 5px; }
+  .strip-legend .key .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+  .strip-legend .dot.current { background: var(--accent); }
+  .strip-legend .dot.got-it { background: var(--success); }
+  .strip-legend .dot.confused { background: var(--highlight); }
+  .strip-legend .dot.tell-more { background: var(--brand); }
+  .strip-legend .dot.empty { background: var(--surface-2); border: 1px solid var(--border); }
+  /* ===== ENDORSEMENTS ===== */
+  .endorsement-section { margin-bottom: 24px; }
+  .endorsement-intro { font-family: var(--serif); font-style: italic; color: var(--ink-2); margin-bottom: 18px; font-size: 15px; line-height: 1.55; }
+  .endorsement-counts { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  .endorsement-count {
+    padding: 8px 16px; border-radius: 999px; font-family: var(--sans);
+    font-size: 13px; font-weight: 600;
+  }
+  .endorsement-count.yes { background: var(--success-bg); color: var(--success); }
+  .endorsement-count.no { background: var(--accent-soft); color: var(--accent-deep); }
+  .endorsement-count.no-position { background: var(--surface-2); color: var(--ink-3); }
+  .endorsement-category { margin-bottom: 22px; }
+  .endorsement-category-label {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+    margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  .endorsement-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; flex-wrap: wrap; }
+  .endorsement-source { font-family: var(--sans); font-size: 14px; color: var(--ink); flex: 1; min-width: 200px; }
+  .endorsement-pill {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em; padding: 4px 12px; border-radius: 999px;
+    min-width: 70px; text-align: center;
+  }
+  .endorsement-pill.yes { background: var(--success); color: white; }
+  .endorsement-pill.no { background: var(--accent); color: white; }
+  .endorsement-pill.no-position { background: var(--surface-2); color: var(--ink-3); }
+  .endorsement-disclaimer { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--ink-3); margin-top: 18px; padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-sm); line-height: 1.55; }
+  /* ===== COUNTY PICKER + BALLOT SCOPE ===== */
+  .county-picker-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 28px 32px; margin: 24px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .county-picker-card .badge {
+    display: inline-block; background: var(--accent-soft); color: var(--accent-deep);
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 12px;
+    border-radius: 999px; margin-bottom: 14px;
+  }
+  .county-picker-card h3 { font-size: 24px; margin-bottom: 8px; }
+  .county-picker-card p { font-family: var(--serif); font-size: 16px; color: var(--ink-2); line-height: 1.55; margin-bottom: 18px; }
+  .county-options { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+  @media (min-width: 600px) { .county-options { grid-template-columns: 1fr 1fr; } }
+  .county-option {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-sm); padding: 14px 18px; cursor: pointer;
+    font-family: var(--sans); font-size: 15px; font-weight: 500;
+    color: var(--ink); text-align: left; transition: all 0.15s;
+  }
+  .county-option:hover { background: var(--surface-2); border-color: var(--brand); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .county-option.selected { background: var(--brand); color: white; border-color: var(--brand); }
+  .county-option .pop { font-size: 12px; opacity: 0.7; display: block; margin-top: 2px; }
+  .ballot-scope {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 28px 32px; margin: 24px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .ballot-scope .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .ballot-scope .header h3 { font-size: 24px; margin-bottom: 4px; }
+  .ballot-scope .header .change-county { background: none; border: none; color: var(--brand); cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500; padding: 0; text-decoration: underline; }
+  .ballot-scope .header .change-county:hover { color: var(--accent); }
+  .ballot-scope .race-group { padding: 16px 0; border-top: 1px solid var(--border); }
+  .ballot-scope .race-group:first-of-type { border-top: 1px solid var(--border); }
+  .ballot-scope .race-label { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .ballot-scope .race-items { font-family: var(--serif); font-size: 16px; color: var(--ink); line-height: 1.6; }
+  .ballot-scope .race-items li { margin-bottom: 6px; padding-left: 18px; position: relative; list-style: none; }
+  .ballot-scope .race-items li::before { content: '·'; position: absolute; left: 6px; color: var(--accent); font-weight: 700; }
+  .ballot-scope .race-items strong { color: var(--ink); font-weight: 600; }
+  .ballot-scope .scope-actions { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; flex-wrap: wrap; }
+  .ballot-scope .scope-note { font-family: var(--sans); font-style: italic; font-size: 13px; color: var(--ink-3); margin-top: 10px; line-height: 1.55; }
+  /* ===== PREP CHECKLIST ===== */
+  .prep-intro { font-family: var(--serif); font-size: 17px; line-height: 1.65; color: var(--ink-2); margin-bottom: 28px; max-width: 680px; }
+  .prep-progress {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 18px 24px; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .prep-progress .num { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1; color: var(--brand); }
+  .prep-progress .text { font-family: var(--serif); font-size: 16px; color: var(--ink); flex: 1; min-width: 200px; }
+  .prep-progress .text strong { color: var(--ink); font-weight: 600; }
+  .prep-progress .bar { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; flex-basis: 100%; }
+  .prep-progress .bar-fill { height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.4s; }
+  .checklist { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .checklist-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 22px 26px; box-shadow: var(--shadow-sm);
+    transition: all 0.15s;
+  }
+  .checklist-item.done { background: var(--success-bg); border-color: var(--success); }
+  .checklist-item .item-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+  .checklist-item .check-box {
+    width: 28px; height: 28px; border: 2px solid var(--border-2);
+    background: var(--surface); cursor: pointer; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--success); font-size: 16px;
+    border-radius: var(--r-sm); transition: all 0.15s;
+  }
+  .checklist-item .check-box:hover { border-color: var(--brand); }
+  .checklist-item.done .check-box { background: var(--success); color: white; border-color: var(--success); }
+  .checklist-item .item-content { flex: 1; min-width: 0; }
+  .checklist-item h4 { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.3; margin-bottom: 6px; color: var(--ink); }
+  .checklist-item .why { font-family: var(--serif); font-size: 15px; color: var(--ink-2); line-height: 1.55; margin-bottom: 14px; }
+  .checklist-item .actions { display: flex; gap: 10px; flex-wrap: wrap; padding-left: 42px; }
+  .checklist-item .actions a, .checklist-item .actions button {
+    background: var(--brand); color: white; border: 1px solid var(--brand);
+    padding: 8px 16px; font-family: var(--sans); font-size: 13px; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: all 0.15s;
+    border-radius: var(--r-sm);
+  }
+  .checklist-item .actions a:hover, .checklist-item .actions button:hover {
+    background: var(--brand-deep); transform: translateY(-1px); box-shadow: var(--shadow-sm);
+  }
+  .checklist-item .actions a.secondary, .checklist-item .actions button.sec {
+    background: var(--surface); color: var(--ink); border-color: var(--border);
+  }
+  .checklist-item .actions a.secondary:hover, .checklist-item .actions button.sec:hover { background: var(--surface-2); }
+  .checklist-item .deadline-note { font-family: var(--sans); font-style: italic; font-size: 13px; color: var(--accent-deep); margin-top: 10px; padding-left: 42px; }
+  /* ===== SUMMARY ROWS ===== */
+  .summary-list { margin: 24px 0; }
+  .summary-row {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 16px 22px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-sm); transition: all 0.15s;
+  }
+  .summary-row:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--brand-soft); }
+  .summary-row .left { flex: 1; min-width: 200px; }
+  .summary-row .prop-num { font-family: var(--sans); font-weight: 700; color: var(--accent); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+  .summary-row .prop-title { font-family: var(--serif); font-size: 16px; line-height: 1.3; }
+  .summary-row .right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .summary-row .status {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.04em; padding: 4px 12px; border-radius: 999px;
+  }
+  .summary-row .status.got-it { color: var(--success); background: var(--success-bg); }
+  .summary-row .status.confused { color: var(--brand-deep); background: var(--highlight-soft); }
+  .summary-row .status.tell-more { color: var(--brand); background: var(--brand-soft); }
+  .summary-row .status.unmarked { color: var(--ink-3); background: var(--surface-2); }
+  .summary-row .lean-pill {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em; padding: 4px 12px; border-radius: 999px;
+  }
+  .summary-row .lean-pill.yes { background: var(--success); color: white; }
+  .summary-row .lean-pill.no { background: var(--accent); color: white; }
+  .summary-row .lean-pill.unsure { background: var(--highlight); color: var(--ink); }
+  /* ===== FOLLOWUP / IMPACT / GLOSSARY / WELCOME / FOOTER ===== */
+  .impact-section {
+    background: var(--surface-2); border-radius: var(--r-md);
+    padding: 24px 28px; margin-bottom: 24px;
+  }
+  .impact-section .label { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 14px; }
+  .impact-section .impact-intro { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-2); margin-bottom: 14px; line-height: 1.55; }
+  .impact-row { border-top: 1px solid var(--border); padding: 16px 0; }
+  .impact-row:last-child { padding-bottom: 0; }
+  .impact-row .who { font-family: var(--serif); font-weight: 500; font-size: 16px; line-height: 1.4; color: var(--ink); margin-bottom: 6px; }
+  .impact-row .who::before { content: '→ '; color: var(--accent); font-weight: 700; }
+  .impact-row .what { font-family: var(--serif); font-size: 15px; line-height: 1.6; color: var(--ink-2); padding-left: 18px; }
+  .followup-section {
+    background: var(--surface); border: 1px dashed var(--brand);
+    border-radius: var(--r-md); padding: 22px 26px; margin: 20px 0;
+  }
+  .followup-section .label { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .followup-section .prompt { font-family: var(--serif); font-size: 16px; color: var(--ink); margin-bottom: 12px; line-height: 1.5; }
+  .followup-section .prompt em { font-style: italic; color: var(--ink-2); }
+  .followup-section .followup-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .followup-section .followup-row input { flex: 1; min-width: 220px; }
+  .followup-section .suggested { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .followup-section .suggested-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2); font-family: var(--sans); font-size: 12px; padding: 6px 12px; cursor: pointer; border-radius: 999px; }
+  .followup-section .suggested-btn:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+  .followup-section .answer { font-family: var(--serif); font-size: 16px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .followup-section .answer.empty { display: none; }
+  .gloss { border-bottom: 2px dotted var(--brand); cursor: help; color: var(--brand); font-weight: 500; position: relative; transition: background 0.15s; }
+  .gloss:hover { background: var(--brand-soft); }
+  .gloss-popup { position: absolute; bottom: 100%; left: 0; margin-bottom: 8px; background: var(--ink); color: white; padding: 14px 18px; width: max-content; max-width: 340px; z-index: 50; font-size: 14px; font-family: var(--sans); font-weight: 400; line-height: 1.5; box-shadow: var(--shadow-lg); border-radius: var(--r-sm); pointer-events: none; }
+  .gloss-popup::after { content: ''; position: absolute; top: 100%; left: 18px; border: 8px solid transparent; border-top-color: var(--ink); }
+  .gloss-popup .term { font-weight: 700; color: var(--highlight); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  /* Filter bar */
+  .filter-bar { display: flex; gap: 8px; margin: 20px 0 24px; flex-wrap: wrap; }
+  .filter-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 8px 16px; font-family: var(--sans); font-size: 13px; font-weight: 500;
+    cursor: pointer; color: var(--ink-2); border-radius: 999px; transition: all 0.15s;
+  }
+  .filter-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+  /* Demo banner */
+  .demo-banner {
+    background: var(--highlight-soft); border-radius: var(--r-md);
+    padding: 14px 20px; font-size: 14px; color: var(--ink); margin: 16px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; border: 1px solid var(--highlight);
+  }
+  .demo-banner button { background: none; border: none; color: var(--brand); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0; font-weight: 600; }
+  .demo-banner.hidden { display: none; }
+  /* Forms */
+  textarea, input[type="text"], select {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    padding: 12px 16px; font-family: var(--sans); font-size: 15px; color: var(--ink);
+    border-radius: var(--r-sm); transition: all 0.15s;
+  }
+  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+  /* Setup modal */
+  .setup-overlay { position: fixed; inset: 0; background: rgba(26, 26, 26, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; backdrop-filter: blur(4px); }
+  .setup-overlay.hidden { display: none; }
+  .setup-modal { background: var(--surface); border-radius: var(--r-lg); padding: 32px; max-width: 480px; width: 100%; box-shadow: var(--shadow-lg); }
+  .setup-modal h3 { font-family: var(--serif); font-size: 26px; margin-bottom: 14px; color: var(--brand); }
+  .setup-modal p { font-size: 15px; color: var(--ink-2); margin-bottom: 14px; line-height: 1.6; }
+  .setup-modal input { margin-bottom: 16px; }
+  /* Welcome */
+  .welcome-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: linear-gradient(135deg, var(--bg) 0%, var(--surface-2) 100%); position: relative; z-index: 5; }
+  .welcome-card { background: var(--surface); border-radius: var(--r-xl); padding: 40px 36px; max-width: 620px; width: 100%; box-shadow: var(--shadow-lg); }
+  @media (min-width: 700px) { .welcome-card { padding: 52px 56px; } }
+  .welcome-card .kicker { margin-bottom: 16px; }
+  .welcome-card h1 { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px; color: var(--ink); }
+  @media (min-width: 700px) { .welcome-card h1 { font-size: 42px; } }
+  .welcome-card h1 em { font-style: italic; color: var(--brand); }
+  .welcome-card .welcome-deck { font-family: var(--serif); font-size: 17px; line-height: 1.55; color: var(--ink-2); margin-bottom: 24px; }
+  .interest-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 22px; }
+  @media (min-width: 600px) { .interest-grid { grid-template-columns: 1fr 1fr; } }
+  .interest-option { background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 12px; font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--ink); text-align: left; border-radius: var(--r-sm); }
+  .interest-option:hover { background: var(--surface-2); border-color: var(--brand); }
+  .interest-option.selected { background: var(--brand); color: white; border-color: var(--brand); }
+  .interest-option .check { display: inline-flex; width: 22px; height: 22px; border: 2px solid currentColor; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 700; border-radius: var(--r-sm); }
+  .interest-option.selected .check { background: white; color: var(--brand); }
+  .interest-option .icon { font-size: 22px; flex-shrink: 0; }
+  .interest-option .text { flex: 1; line-height: 1.3; }
+  .welcome-disclaimer { font-family: var(--serif); font-size: 14px; color: var(--ink-2); line-height: 1.55; padding: 12px 16px; margin-bottom: 22px; background: var(--brand-soft); border-radius: var(--r-sm); border-left: 3px solid var(--brand); }
+  .welcome-disclaimer strong { color: var(--ink); font-weight: 600; }
+  /* Footer */
+  .footer { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--border); font-size: 13px; color: var(--ink-3); line-height: 1.7; }
+  .footer a { color: var(--brand); text-decoration: none; font-weight: 500; }
+  .footer a:hover { color: var(--accent); text-decoration: underline; }
+  .footer button { background: none; border: none; color: var(--brand); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0; font-weight: 500; }
+  .footer button:hover { color: var(--accent); }
+  /* Loading */
+  .loading-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 32px 28px; text-align: center; margin: 20px 0; box-shadow: var(--shadow-sm); }
+  .loading-text { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink-2); margin-bottom: 14px; transition: opacity 0.3s; }
+  .loading-bar { height: 4px; width: 100%; background: var(--surface-2); border-radius: 999px; overflow: hidden; position: relative; }
+  .loading-bar::after { content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: var(--brand); border-radius: 999px; animation: slide 1.4s ease-in-out infinite; }
+  @keyframes slide { 0% { left: -40%; } 100% { left: 100%; } }
+  /* Ethics rows on About */
+  .ethics-row { display: grid; grid-template-columns: 1fr; gap: 14px; border-top: 1px solid var(--border); padding: 24px 0; }
+  @media (min-width: 700px) { .ethics-row { grid-template-columns: 220px 1fr; gap: 32px; } }
+  .ethics-row:last-child { border-bottom: 1px solid var(--border); }
+  .ethics-label { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--accent-deep); font-size: 18px; line-height: 1.3; }
+  .ethics-detail { font-size: 16px; color: var(--ink-2); line-height: 1.6; }
+  .ethics-detail strong { color: var(--ink); font-weight: 600; }
+  .ethics-detail .feature-link { display: inline-block; background: var(--brand-soft); color: var(--brand); font-family: var(--sans); font-size: 12px; font-weight: 600; padding: 2px 10px; margin-top: 6px; border-radius: 999px; }
+  .divider { text-align: center; margin: 56px 0 32px; font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 22px; letter-spacing: 0.4em; }
+  .hidden { display: none !important; }
+
+</style>
+</head>
+<body>
+<div class="welcome-screen hidden" id="welcomeScreen">
+  <div class="welcome-card">
+    <div class="kicker">welcome — let's start here</div>
+    <h1>What do you <em>care about?</em></h1>
+    <p class="welcome-deck">Pick anything that applies. We'll mark the propositions most likely to affect you, and put your top three at the top. <strong style="color: var(--ink); font-weight: 600;">You'll still see all ten</strong> — this just helps you scan.</p>
+    <div class="welcome-disclaimer">
+      <strong>Your selections stay in this browser, on this device only.</strong> Never sent anywhere. Change or clear anytime from the footer.
+    </div>
+    <div class="interest-grid" id="interestGrid">
+      <button class="interest-option" data-interest="rent" onclick="toggleInterest('rent')"><span class="check"></span><span class="icon">🏠</span><span class="text">I rent</span></button>
+      <button class="interest-option" data-interest="student" onclick="toggleInterest('student')"><span class="check"></span><span class="icon">🎓</span><span class="text">I'm a student</span></button>
+      <button class="interest-option" data-interest="work" onclick="toggleInterest('work')"><span class="check"></span><span class="icon">💼</span><span class="text">I work hourly</span></button>
+      <button class="interest-option" data-interest="environment" onclick="toggleInterest('environment')"><span class="check"></span><span class="icon">🌲</span><span class="text">I care about climate</span></button>
+      <button class="interest-option" data-interest="taxes" onclick="toggleInterest('taxes')"><span class="check"></span><span class="icon">💵</span><span class="text">I care about taxes</span></button>
+      <button class="interest-option" data-interest="justice" onclick="toggleInterest('justice')"><span class="check"></span><span class="icon">⚖️</span><span class="text">I care about justice</span></button>
+    </div>
+    <div class="action-bar">
+      <button class="primary large" onclick="finishWelcome()">See my ballot →</button>
+      <button class="secondary" onclick="skipWelcome()">Skip</button>
+    </div>
+  </div>
+</div>
+<nav class="top-nav">
+  <a class="nav-brand" onclick="navigate('home')" href="#/">
+    <span class="seal">★</span>
+    Voter's Companion
+  </a>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()" id="mobileMenuBtn">Menu</button>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link" data-page="home" onclick="navigate('home')">Dashboard</button>
+    <button class="nav-link" data-page="ballot" onclick="navigate('ballot')">My Ballot</button>
+    <button class="nav-link" data-page="prep" onclick="navigate('prep')">Voter Prep</button>
+    <button class="nav-link" data-page="summary" onclick="navigate('summary')">My Notes</button>
+    <button class="nav-link" data-page="about" onclick="navigate('about')">About</button>
+  </div>
+</nav>
+<div class="setup-overlay hidden" id="setupOverlay">
+  <div class="setup-modal">
+    <h3>Use your own API key</h3>
+    <p>Paste an Anthropic API key to generate plain-English explanations and follow-ups live. The key stays in your browser; sent only to <code>api.anthropic.com</code>.</p>
+    <p>Get one at <a href="https://console.anthropic.com" target="_blank" rel="noopener" style="color: var(--accent);">console.anthropic.com</a>.</p>
+    <input type="text" id="apiKeyInput" placeholder="sk-ant-...">
+    <div style="display: flex; gap: 10px;">
+      <button class="primary" onclick="saveApiKey()">Save</button>
+      <button class="secondary" onclick="closeSetup()">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <!-- ============ HOME / DASHBOARD ============ -->
+  <section class="page" id="page-home">
+    <div class="dashboard-hero">
+      <div class="kicker">california · november 5, 2024</div>
+      <h1>Hi. Here's <em>where you stand</em>.</h1>
+      <p class="sub">Your personal ballot dashboard. Track what you've reviewed, what you lean, and what's left to do before you vote. Nothing leaves your browser.</p>
+    </div>
+    <div id="dashboardRoot"></div>
+    <div style="margin-top: 56px;">
+      <h2>How this works</h2>
+      <p style="font-family: var(--serif); font-size: 17px; color: var(--ink-2); margin-bottom: 24px; max-width: 640px;">Four simple steps. The whole thing takes about 20 minutes if you read everything. Less if you skim.</p>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 14px;">
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 22px 26px; box-shadow: var(--shadow-sm); display: flex; gap: 18px; align-items: flex-start;">
+          <div style="font-family: var(--serif); font-weight: 500; font-size: 32px; color: var(--accent); line-height: 1; min-width: 40px;">1</div>
+          <div><h4 style="font-family: var(--serif); font-weight: 500; font-size: 18px; margin-bottom: 4px;">Tell us your county</h4><p style="font-family: var(--sans); color: var(--ink-2); font-size: 14px;">See everything on YOUR ballot — not just state propositions.</p></div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 22px 26px; box-shadow: var(--shadow-sm); display: flex; gap: 18px; align-items: flex-start;">
+          <div style="font-family: var(--serif); font-weight: 500; font-size: 32px; color: var(--accent); line-height: 1; min-width: 40px;">2</div>
+          <div><h4 style="font-family: var(--serif); font-weight: 500; font-size: 18px; margin-bottom: 4px;">Walk through the propositions</h4><p style="font-family: var(--sans); color: var(--ink-2); font-size: 14px;">Plain English, both sides, who endorsed what, who's affected.</p></div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 22px 26px; box-shadow: var(--shadow-sm); display: flex; gap: 18px; align-items: flex-start;">
+          <div style="font-family: var(--serif); font-weight: 500; font-size: 32px; color: var(--accent); line-height: 1; min-width: 40px;">3</div>
+          <div><h4 style="font-family: var(--serif); font-weight: 500; font-size: 18px; margin-bottom: 4px;">Get vote-ready</h4><p style="font-family: var(--sans); color: var(--ink-2); font-size: 14px;">Registration, polling place, mail ballot — checklist with deep links to action.</p></div>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 22px 26px; box-shadow: var(--shadow-sm); display: flex; gap: 18px; align-items: flex-start;">
+          <div style="font-family: var(--serif); font-weight: 500; font-size: 32px; color: var(--accent); line-height: 1; min-width: 40px;">4</div>
+          <div><h4 style="font-family: var(--serif); font-weight: 500; font-size: 18px; margin-bottom: 4px;">Print your notes, then go vote</h4><p style="font-family: var(--sans); color: var(--ink-2); font-size: 14px;">Take your private summary to the booth. Decide for yourself.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============ BALLOT (My Ballot) ============ -->
+  <section class="page" id="page-ballot">
+    <div id="ballot-list">
+      <div class="kicker">california · november 5, 2024</div>
+      <h1 class="display">My <em>Ballot</em>.</h1>
+      <p class="deck">Everything that's on YOUR ballot — not just state propositions. Tell us your county and you'll see the full scope: federal races, local measures, judges. Then walk the state propositions one at a time.</p>
+      <div class="demo-banner" id="demoBanner">
+        <span><strong>Demo mode.</strong> Plain-English explanations and "Tell me more" are pre-written. <button onclick="openSetup()">Use real Claude</button> for live AI explanations and follow-up Q&amp;A.</span>
+      </div>
+      <!-- County scope (full ballot view) -->
+      <div id="ballotPageScope"></div>
+      <h2 style="font-family: var(--serif); font-size: 26px; margin: 36px 0 6px; color: var(--ink); font-weight: 500;">State propositions</h2>
+      <p style="font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-2); margin-bottom: 16px;">All 10 statewide measures from the November 2024 California ballot.</p>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All 10</button>
+        <button class="filter-btn" data-filter="affects-you" onclick="setFilter('affects-you')">★ Affects you</button>
+        <button class="filter-btn" data-filter="priority" onclick="setFilter('priority')" id="filterPriority">Quick start</button>
+        <button class="filter-btn" data-filter="reviewed" onclick="setFilter('reviewed')">✓ Reviewed</button>
+        <button class="filter-btn" data-filter="leaned" onclick="setFilter('leaned')">Leaned</button>
+        <button class="filter-btn" data-filter="unread" onclick="setFilter('unread')">Not yet</button>
+      </div>
+      <div class="prop-grid" id="propGrid"></div>
+      <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border);">
+        <p style="font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-2); margin-bottom: 12px;">When you've reviewed enough, take your notes to the polls.</p>
+        <button class="primary" onclick="navigate('summary')">View my notes →</button>
+      </div>
+    </div>
+
+    <div id="ballot-detail" class="hidden">
+      <div style="margin-bottom: 24px;">
+        <button class="secondary" onclick="showBallotList()">← Back to ballot</button>
+      </div>
+      <div class="prop-header" id="propHeader"></div>
+      <div class="prop-progress-strip" id="propProgressStrip"></div>
+      <div class="strip-legend">
+        <span class="key"><span class="dot current"></span>Current</span>
+        <span class="key"><span class="dot got-it"></span>Got it</span>
+        <span class="key"><span class="dot confused"></span>Confused</span>
+        <span class="key"><span class="dot tell-more"></span>Revisit</span>
+        <span class="key"><span class="dot empty"></span>Not yet</span>
+      </div>
+      <div class="tab-wrap">
+        <div class="tab-bar" id="tabBar">
+          <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+          <button class="tab-btn" data-tab="arguments" onclick="switchTab('arguments')">Both Sides</button>
+          <button class="tab-btn" data-tab="endorsements" onclick="switchTab('endorsements')">Endorsements</button>
+          <button class="tab-btn" data-tab="impact" onclick="switchTab('impact')">Why it matters</button>
+          <button class="tab-btn" data-tab="outcome" onclick="switchTab('outcome')">Outcome</button>
+        </div>
+      </div>
+      <div class="tab-content active" id="tab-overview">
+        <div class="source-text-box">
+          <div class="label">Official summary · from the voter guide</div>
+          <div class="text" id="propSourceText"></div>
+          <div class="citation" id="propCitation"></div>
+        </div>
+        <div id="explanationLoading" class="hidden">
+          <div class="loading-card">
+            <div class="loading-text" id="loadingText">Reading the official text...</div>
+            <div class="loading-bar"></div>
+          </div>
+        </div>
+        <div class="plain-english-box" id="plainEnglishBox">
+          <div class="label">In plain English <span class="ai-tag">CLAUDE</span></div>
+          <div class="text" id="plainEnglishText"></div>
+          <div id="partisanFlag" class="hidden partisan-flag"></div>
+        </div>
+        <div class="both-sides-preview">
+          <div class="preview-col support">
+            <div class="label">Supporters say</div>
+            <div class="text" id="previewSupport"></div>
+            <button class="more-link" onclick="switchTab('arguments')">Read full argument →</button>
+          </div>
+          <div class="preview-col oppose">
+            <div class="label">Opponents say</div>
+            <div class="text" id="previewOppose"></div>
+            <button class="more-link" onclick="switchTab('arguments')">Read full argument →</button>
+          </div>
+        </div>
+        <div class="lean-section">
+          <div class="label">Your private lean</div>
+          <div class="lean-prompt"><em>If voting today, you'd lean...</em></div>
+          <div class="lean-buttons" id="leanButtons">
+            <button class="lean-btn" data-lean="yes" onclick="setLean('yes')">Yes</button>
+            <button class="lean-btn" data-lean="no" onclick="setLean('no')">No</button>
+            <button class="lean-btn" data-lean="unsure" onclick="setLean('unsure')">Unsure</button>
+            <button class="lean-btn clear" onclick="setLean(null)">Clear</button>
+          </div>
+          <p class="lean-note">Saved only in this browser. Appears on your printable summary. We don't recommend a vote — this is your own note to yourself.</p>
+        </div>
+        <div id="tellMoreContainer" class="hidden">
+          <div class="tell-more-box">
+            <div class="label">More context · what a basic summary misses <span class="ai-tag">CLAUDE</span></div>
+            <div class="text" id="tellMoreText"></div>
+          </div>
+        </div>
+        <div class="progress-buttons">
+          <span class="label">How do you feel about this one?</span>
+          <button class="progress-btn" id="btn-got-it" onclick="setProgress('got-it')">✓ I get this</button>
+          <button class="progress-btn" id="btn-confused" onclick="setProgress('confused')">? I'm confused</button>
+          <button class="progress-btn" id="btn-tell-more" onclick="setProgress('tell-more')">→ Tell me more</button>
+          <button class="progress-btn clear-prop" id="btn-clear-prop" onclick="clearProgress()">Clear mark</button>
+        </div>
+        <div class="outcome-reveal" id="overviewOutcomeReveal">
+          <button class="toggle" onclick="toggleOutcome()">Reveal what California voters decided →</button>
+          <div class="outcome-card" id="outcomeCard">
+            <div class="outcome-label" id="outcomeLabel"></div>
+            <div class="outcome-text" id="outcomeText"></div>
+            <div class="vote-share" id="voteShare"></div>
+            <div id="voteBar" style="margin-top: 14px;"></div>
+          </div>
+        </div>
+        <div class="followup-section">
+          <div class="label">Ask a follow-up <span class="ai-tag">CLAUDE</span></div>
+          <p class="prompt"><em>Have a question this page didn't answer? Ask it.</em></p>
+          <div class="followup-row">
+            <input type="text" id="followupInput" placeholder="e.g. What does 'two-thirds threshold' actually mean?" onkeydown="if(event.key==='Enter')submitFollowup()">
+            <button class="primary" onclick="submitFollowup()">Ask</button>
+          </div>
+          <div class="suggested" id="suggestedFollowups"></div>
+          <div class="answer empty" id="followupAnswer"></div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-arguments">
+        <p style="font-family: var(--serif); font-style: italic; color: var(--ink-2); margin-bottom: 18px; font-size: 15px;">Both sides, equal space, pulled from the official voter guide. Read both. Decide for yourself.</p>
+        <div class="arguments">
+          <div class="arg-col support">
+            <div class="label">What supporters say</div>
+            <div class="text" id="supportText"></div>
+            <div class="who" id="supportWho"></div>
+          </div>
+          <div class="arg-col oppose">
+            <div class="label">What opponents say</div>
+            <div class="text" id="opposeText"></div>
+            <div class="who" id="opposeWho"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-endorsements">
+        <div class="endorsement-section">
+          <p class="endorsement-intro">Where major California organizations, parties, and editorial boards landed on this proposition. Each entry is a publicly recorded position. <strong style="color: var(--ink); font-weight: 600;">We don't recommend any of these sources over another</strong> — the point is to compare against groups whose judgment you already trust.</p>
+          <div class="endorsement-counts" id="endorsementCounts"></div>
+          <div id="endorsementGrid"></div>
+          <div class="endorsement-disclaimer">Positions are based on publicly recorded statements as of the November 2024 election. Some sources took no formal position. <strong style="color: var(--ink-2); font-weight: 600;">Always verify at the source</strong> if a specific endorsement matters to your decision.</div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-impact">
+        <div class="impact-section" id="impactSection" style="margin-bottom: 0;">
+          <div class="label">Who this would affect</div>
+          <div class="impact-intro">Specific groups of people this proposition would directly affect. We're not telling you what to think — we're telling you who's affected and how.</div>
+          <div id="impactList"></div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-outcome">
+        <p style="font-family: var(--serif); font-style: italic; color: var(--ink-2); margin-bottom: 18px; font-size: 15px;">What California voters actually decided in November 2024. Click below if you want the spoiler.</p>
+        <div class="outcome-reveal">
+          <button class="toggle" onclick="toggleOutcomeTab()">Reveal what voters decided →</button>
+          <div class="outcome-card" id="outcomeCardTab">
+            <div class="outcome-label" id="outcomeLabelTab"></div>
+            <div class="outcome-text" id="outcomeTextTab"></div>
+            <div class="vote-share" id="voteShareTab"></div>
+            <div id="voteBarTab" style="margin-top: 14px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="action-bar" style="margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px;">
+        <button class="secondary" id="prevPropBtn" onclick="navigateProp(-1)">← Previous</button>
+        <button class="secondary" id="nextPropBtn" onclick="navigateProp(1)">Next →</button>
+        <button class="primary" onclick="showBallotList()" style="margin-left: auto;">Back to ballot</button>
+      </div>
+    </div>
+  </section>
+  <!-- ============ PREP ============ -->
+  <section class="page" id="page-prep">
+    <div class="kicker">before you vote · the practical stuff</div>
+    <h1 class="display">Voter <em>prep</em>.</h1>
+    <p class="prep-intro">Reading the propositions is half the battle. The other half is the practical part: are you registered? Do you know where to vote? When's the deadline? This is the checklist. Each step links to the official California Secretary of State tool that solves it — we don't ask for your information.</p>
+    <div class="prep-progress" id="prepProgress"></div>
+    <div class="checklist" id="prepChecklist"></div>
+    <div style="margin-top: 36px; padding: 22px 26px; background: var(--surface-2); border-radius: var(--r-md);">
+      <p style="font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-2); line-height: 1.6;">Your check marks save in this browser only — they're notes to yourself, not anything submitted anywhere. The official actions (registering, requesting a mail ballot) happen on the linked Secretary of State sites.</p>
+    </div>
+    <div class="action-bar" style="margin-top: 28px;">
+      <button class="primary" onclick="navigate('ballot')">Open the ballot →</button>
+      <button class="secondary" onclick="navigate('summary')">View my notes</button>
+    </div>
+  </section>
+  <!-- ============ SUMMARY (My Notes) ============ -->
+  <section class="page" id="page-summary">
+    <div class="kicker">your private notes</div>
+    <h1 class="display">My <em>Notes</em>.</h1>
+    <p class="deck">A printable summary of where you stand on every proposition — your private leans, your progress. Nothing was sent anywhere; it lives only in your browser.</p>
+    <div class="summary-list" id="summaryList"></div>
+    <div class="action-bar" style="margin-top: 24px;">
+      <button class="primary" onclick="window.print()">Print my notes</button>
+      <button class="secondary" onclick="navigate('ballot')">Back to ballot</button>
+      <button class="secondary" onclick="resetProgress()">Reset all</button>
+    </div>
+    <div style="margin-top: 36px; padding: 22px 26px; background: var(--surface-2); border-radius: var(--r-md); border-left: 4px solid var(--brand);">
+      <p style="font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--ink-2); line-height: 1.6;">A reminder: this tool is a starting point, not a recommendation. Whether and how you vote is your own decision. The propositions you marked "tell me more" or "I'm confused" are good candidates for follow-up reading from <a href="https://lao.ca.gov" target="_blank" rel="noopener" style="color: var(--brand);">the Legislative Analyst's Office</a>, <a href="https://calmatters.org" target="_blank" rel="noopener" style="color: var(--brand);">CalMatters</a>, or <a href="https://www.lwvc.org" target="_blank" rel="noopener" style="color: var(--brand);">the League of Women Voters</a>.</p>
+    </div>
+  </section>
+  <!-- ============ ABOUT ============ -->
+  <section class="page" id="page-about">
+    <div class="kicker">how it works · why it's not just a wrapper · the limits</div>
+    <h1 class="display">Why it's <em>not</em> just <span class="accent">an AI wrapper</span>.</h1>
+    <p class="deck">A general AI can summarize a ballot measure. The design choices below — each tied to a specific failure mode in nonpartisan civic information — are why this tool is more than a wrapper around Claude.</p>
+    <div class="ethics-row">
+      <div class="ethics-label">Real source data, not the model's memory</div>
+      <div class="ethics-detail"><strong>Every proposition is loaded from real official text</strong> — the California Secretary of State's voter guide, the Legislative Analyst's Office fiscal analyses, and the official supporters' and opponents' arguments. Claude doesn't recall propositions from training data; it summarizes the structured source text we feed it.<br><span class="feature-link">CITED ON EVERY PAGE</span></div>
+    </div>
+    <div class="ethics-row">
+      <div class="ethics-label">Deterministic partisan-language guardrail</div>
+      <div class="ethics-detail"><strong>Every Claude output passes through a regex-based filter</strong> that flags partisan or directive words: "should," "must," "vote for," "obviously." When the filter catches something, the explanation is regenerated. The filter is hard-coded — not Claude's judgment about what's nonpartisan, but a rule we wrote.<br><span class="feature-link">VISIBLE FLAG ON EVERY EXPLANATION</span></div>
+    </div>
+    <div class="ethics-row">
+      <div class="ethics-label">Symmetry rule for arguments</div>
+      <div class="ethics-detail"><strong>Every "what supporters say" has an equivalent "what opponents say"</strong> — both pulled from the official voter guide where possible, both shown side-by-side with equal visual weight on every Overview page and Both Sides tab.<br><span class="feature-link">PRESENT ON EVERY PROPOSITION PAGE</span></div>
+    </div>
+    <div class="ethics-row">
+      <div class="ethics-label">Endorsement aggregator (don't trust us, triangulate)</div>
+      <div class="ethics-detail"><strong>For every proposition, we show where major orgs landed</strong> — editorial boards (LA Times, SF Chronicle, Sac Bee), parties (Dems, Reps), advocacy groups (ACLU, Sierra Club, Howard Jarvis), labor (SEIU, Cal Labor Fed), and government officials (Newsom, etc). The point isn't to trust us — it's to let you check sources you already trust.<br><span class="feature-link">NEW IN v3</span></div>
+    </div>
+    <div class="ethics-row">
+      <div class="ethics-label">Personalization without tracking</div>
+      <div class="ethics-detail"><strong>Your interests, your county, and your private "lean" notes never leave your browser.</strong> When you mark "I rent" or "San Diego County," that data is used locally to highlight which propositions affect you and which local races appear on your ballot — it is not sent to Claude, not sent to a server, not stored anywhere we could see.<br><span class="feature-link">VERIFIABLE BY VIEW-SOURCE</span></div>
+    </div>
+    <div class="ethics-row">
+      <div class="ethics-label">No server, no tracking, no algorithm</div>
+      <div class="ethics-detail"><strong>The whole tool is a single static HTML file.</strong> Your progress, your follow-ups, your notes, your prep checklist — all of it lives only in your browser's localStorage. The only data that leaves your device is the prompt sent to Anthropic's API, and only if you've added your own key. Your ballot decisions are private.<br><span class="feature-link">VERIFIABLE BY VIEW-SOURCE</span></div>
+    </div>
+    <div class="divider">★ ★ ★</div>
+    <h2>Where it falls <em>short</em>.</h2>
+    <p style="font-family: var(--serif); font-size: 18px; line-height: 1.65; margin-bottom: 18px; color: var(--ink-2); max-width: 640px;">A few honest limits, in plain English:</p>
+    <ul style="margin-left: 24px; font-size: 17px; line-height: 1.7; font-family: var(--serif);">
+      <li style="margin-bottom: 12px;"><strong>Only one ballot.</strong> The data is California Nov 2024. For another election, the data has to be re-curated by a human.</li>
+      <li style="margin-bottom: 12px;"><strong>The plain-English explanation is AI-generated.</strong> Claude can misread or oversimplify. The official source text is always shown above it, and we tell you to verify.</li>
+      <li style="margin-bottom: 12px;"><strong>The partisan-language filter is a list, not a thinker.</strong> It catches the obvious words. A truly clever manipulation could slip past.</li>
+      <li style="margin-bottom: 12px;"><strong>Local race data is structural, not specific.</strong> We tell you what TYPES of races are on your county ballot, but for the exact candidates and measures in your specific neighborhood, you still need your county registrar's official sample ballot.</li>
+      <li style="margin-bottom: 12px;"><strong>English-only.</strong> Most useful for English-fluent California voters. The official voter guide is published in 9 languages; we are not.</li>
+      <li style="margin-bottom: 12px;"><strong>It does not tell you how to vote.</strong> If that's what you want, this tool is not for you. We will never add that feature.</li>
+    </ul>
+    <div style="margin-top: 36px; background: var(--surface-2); border-radius: var(--r-md); padding: 26px 28px;">
+      <h3 style="font-family: var(--serif); font-style: italic; color: var(--brand); margin-bottom: 12px;">For real-human follow-up</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--ink-2);"><strong style="color: var(--ink);">CalMatters Voter Guide</strong> — nonprofit, nonpartisan California news. <a href="https://calmatters.org/california-voter-guide-2024/" target="_blank" rel="noopener">calmatters.org</a></li>
+        <li style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--ink-2);"><strong style="color: var(--ink);">Legislative Analyst's Office</strong> — nonpartisan analysis of every California proposition. <a href="https://lao.ca.gov" target="_blank" rel="noopener">lao.ca.gov</a></li>
+        <li style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--ink-2);"><strong style="color: var(--ink);">League of Women Voters of California</strong> — nonpartisan voter education since 1920. <a href="https://www.lwvc.org" target="_blank" rel="noopener">lwvc.org</a></li>
+        <li style="padding: 8px 0; font-size: 15px; color: var(--ink-2);"><strong style="color: var(--ink);">California Secretary of State</strong> — official voter information. <a href="https://www.sos.ca.gov" target="_blank" rel="noopener">sos.ca.gov</a></li>
+      </ul>
+    </div>
+    <div class="action-bar" style="margin-top: 36px;">
+      <button class="primary large" onclick="navigate('ballot')">Open the ballot →</button>
+    </div>
+  </section>
+  <footer class="footer">
+    <p>Voter's Companion is a nonpartisan ballot explainer. Everything stays in your browser. <button onclick="openSetup()">Use your own API key</button> · <button onclick="reopenWelcome()">Change what you care about</button> · <button onclick="resetProgress()">Reset progress</button></p>
+    <p style="margin-top: 8px;">Built for the Claude Builders Club Hackathon · UCSD · May 2026 · Track 2: Governance &amp; Collaboration</p>
+    <p style="margin-top: 8px; font-style: italic; font-family: var(--serif);">Source data: California Secretary of State Official Voter Information Guide (Nov 2024); Legislative Analyst's Office; CalMatters Voter Guide. ★</p>
+  </footer>
+</div>
+
+<script>
+
+// =========================================================
+// GLOSSARY
+// =========================================================
+const GLOSSARY = {
+  'bond': "A loan to the state. The state borrows money now (by selling bonds to investors) and pays it back over many years using tax revenue. So a $10 billion bond actually costs more like $14-18 billion total once you include interest.",
+  'general obligation bond': "A bond backed by the state's full taxing power. The state has to repay it, period — usually using the general budget. These need voter approval in California.",
+  'fiscal impact': "How much something will cost (or save) the state and local governments. The Legislative Analyst's Office writes a nonpartisan estimate for every proposition.",
+  'constitutional amendment': "A change to the California state constitution. These are harder to undo than regular laws — they can only be changed by another statewide vote.",
+  'statute': "A regular law. The legislature can change a statute later, but if voters passed it as a proposition, the legislature usually can't change it without voter approval.",
+  'supermajority': "More than a simple majority — usually two-thirds (66.67%). For example, local infrastructure bonds in California currently need two-thirds voter approval to pass.",
+  'two-thirds': "A vote requirement where you need 66.67% in favor to pass, not just 50%+1. It's a high bar — it means a measure needs broad support, not just narrow majority backing.",
+  'medi-cal': "California's Medicaid program. Government-funded health insurance for low-income Californians — covers about 14 million people, roughly a third of the state.",
+  '340b': "A federal program that lets certain hospitals and clinics buy prescription drugs at big discounts. The savings are supposed to fund care for low-income patients.",
+  'costa-hawkins': "A 1995 California law that limits what kinds of rent control cities can impose. Cities can't put rent control on housing built after February 1995, or on most single-family homes.",
+  'felony': "A more serious criminal offense — typically punishable by more than a year in state prison. Felonies usually have lasting consequences for voting rights, job applications, housing.",
+  'misdemeanor': "A less serious offense — typically punishable by up to a year in county jail, fines, or probation. Easier to move past than a felony.",
+  'involuntary servitude': "Being forced to work against your will. The 13th Amendment banned slavery but kept an exception for criminal punishment — California's constitution still has that exception.",
+  'minimum wage': "The lowest hourly pay an employer is legally allowed to pay. California's is currently $16/hour. Some industries — fast food, healthcare — have separate higher minimums.",
+  'rent control': "Local laws that limit how much landlords can raise rent each year. Most California cities can only apply it to a narrow set of older buildings due to Costa-Hawkins.",
+  'prop 47': "A 2014 California proposition that reduced certain drug and theft offenses from felonies to misdemeanors. Prop 36 (2024) partially reverses it.",
+  'prop 8': "A 2008 California proposition that defined marriage as between a man and a woman. Prop 3 (2024) removed that language from the state constitution.",
+};
+
+// =========================================================
+// PROPOSITION DATA
+// =========================================================
+const PROPOSITIONS = [
+  {
+    number: 2,
+    title: "Borrow $10 billion to repair schools and community colleges",
+    topic: "Education / Bonds",
+    summary: "Authorizes $10 billion in state bonds — $8.5 billion for K-12 schools and $1.5 billion for community colleges — to fund construction, modernization, and repair of facilities. Repaying the bond would cost the state about $500 million per year for 35 years.",
+    sourceText: "Authorizes $10 billion in state general obligation bonds for repair, upgrade, and construction of facilities at K–12 public schools (including charter schools) and community colleges, including for improvement of health and safety conditions and classroom upgrades. Schools must demonstrate financial need, and bond money is matched by local school district funds. Fiscal Impact: Increased state costs of about $500 million annually for 35 years to repay the bond.",
+    citation: "California Legislative Analyst's Office, Proposition 2 (2024)",
+    supportText: "Many California schools and community colleges have facilities over 50 years old that need urgent repairs to meet current safety, technology, and educational needs. Without dedicated funding, districts cannot afford modernization. The bond requires matching local funds, ensuring shared accountability.",
+    supportWho: "Supporters: California Teachers Association, California School Boards Association, building trades unions, parent groups",
+    opposeText: "California already has high debt obligations. The bond commits taxpayers to ~$500 million annually for 35 years. Critics argue past school bonds have been mismanaged and that the matching-funds requirement disadvantages lower-wealth districts. Some prefer ongoing maintenance funding from the general budget over bond financing.",
+    opposeWho: "Opposed: Howard Jarvis Taxpayers Association, some fiscal conservatives, certain rural school district advocates",
+    outcome: "passed",
+    voteShare: "58.7% Yes / 41.3% No",
+    outcomeText: "California voters approved Prop 2, authorizing $10 billion in bonds for school and community college facility repairs.",
+    plainEnglish: "Proposition 2 lets California borrow $10 billion to fix and rebuild public schools — $8.5 billion for K-12 and $1.5 billion for community colleges. The state would repay the bond with interest over 35 years, costing about $500 million a year. School districts would have to chip in matching local funds to access the money.",
+    tellMeMore: "What a basic summary leaves out: the matching-funds requirement is a known equity gap. Lower-wealth districts often can't raise the local match, so historically the biggest beneficiaries of California school bonds have been wealthier suburbs that already have a stronger property tax base. The Legislative Analyst's Office has flagged this in past bond cycles. Also worth noting: the $10B is the principal, but with 35 years of interest the actual taxpayer cost is closer to $17–18B. None of the $1.5B community college share goes to the UC or CSU systems — those are separately funded. Local community college districts (San Diego City, Mesa, Miramar, MiraCosta, Palomar, Grossmont near UCSD) would have to apply.",
+    priority: true,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'no' },
+      { source: 'California Teachers Association', category: 'labor', position: 'yes' },
+      { source: 'CA School Boards Association', category: 'advocacy', position: 'yes' },
+      { source: 'Howard Jarvis Taxpayers Association', category: 'advocacy', position: 'no' },
+      { source: 'League of Women Voters CA', category: 'advocacy', position: 'yes' },
+    ],
+    whyItMatters: [
+      { who: "If you go to (or went to) a California public school or community college", what: "$1.5 billion is earmarked specifically for community college facilities. UCSD itself isn't covered (UCs and CSUs aren't community colleges), but San Diego City College, Mesa College, Miramar, MiraCosta, Palomar, and Grossmont are." },
+      { who: "If you have younger siblings still in K-12", what: "Their school's repairs (HVAC, classrooms, ADA compliance, earthquake retrofits) could be funded through this — $8.5 billion is for K-12." },
+      { who: "If you'll be paying California taxes for the next 35 years", what: "That's where the repayment comes from — about $500 million per year out of the state general budget." }
+    ]
+  },
+  {
+    number: 3,
+    title: "Reaffirm the constitutional right of same-sex couples to marry",
+    topic: "Civil Rights / Constitutional Amendment",
+    summary: "Removes language from the California Constitution (added by Proposition 8 in 2008) that defines marriage as 'between a man and a woman,' and replaces it with a constitutional right to marry regardless of sex or race.",
+    sourceText: "Removes existing language in the California Constitution that defines marriage as between a man and a woman. Recognizes the fundamental right to marry, regardless of sex or race. Fiscal Impact: No change in revenues or costs for state and local governments.",
+    citation: "California Legislative Analyst's Office, Proposition 3 (2024)",
+    supportText: "The 2008 language is unenforceable since the U.S. Supreme Court's Obergefell decision in 2015, but it remains in the California Constitution as a relic. Removing it ensures that if federal protections are weakened, California's constitution affirmatively protects the right to marry. It is a symbolic and legal correction.",
+    supportWho: "Supporters: Equality California, ACLU, California Democratic Party, governor and legislature (placed by ACA-5)",
+    opposeText: "Some opponents argue the change is unnecessary because federal law already protects same-sex marriage. Others raise concerns about the broader implications of constitutional language changes around marriage. The opposition campaign was relatively muted compared to typical proposition battles.",
+    opposeWho: "Opposed: Some religious organizations, California Republican Assembly",
+    outcome: "passed",
+    voteShare: "62.8% Yes / 37.2% No",
+    outcomeText: "California voters approved Prop 3, formally removing the unenforceable Prop 8 language from the state constitution.",
+    plainEnglish: "Proposition 3 removes outdated language from the California constitution that says marriage is only between a man and a woman. That language was added by Prop 8 in 2008 but became unenforceable in 2015 after a U.S. Supreme Court ruling. Prop 3 replaces it with a constitutional right to marry regardless of sex or race. There is no fiscal cost.",
+    tellMeMore: "What a basic summary leaves out: the practical legal landscape. Right now, the federal Obergefell ruling (2015) requires every state to issue same-sex marriage licenses — that's the controlling law. The federal Respect for Marriage Act (2022) requires states to recognize valid marriages performed elsewhere, but it does NOT require every state to issue them. So if Obergefell were overturned, the question of whether you could get married in California would fall to the state constitution. Prop 3 builds the affirmative right into California's text. The 'sex or race' phrasing is broader than just same-sex marriage — it also explicitly removes any constitutional basis for racial restrictions on marriage (the old 'anti-miscegenation' framework, struck down nationally in 1967).",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'no-position' },
+      { source: 'Equality California', category: 'advocacy', position: 'yes' },
+      { source: 'ACLU of California', category: 'advocacy', position: 'yes' },
+      { source: 'League of Women Voters CA', category: 'advocacy', position: 'yes' },
+      { source: 'California Republican Assembly', category: 'advocacy', position: 'no' },
+    ],
+    whyItMatters: [
+      { who: "If you or someone you know is in a same-sex relationship", what: "Federal law currently protects same-sex marriage (Obergefell, 2015), but Prop 3 builds the right directly into California's constitution — meaning if federal protections were ever weakened, California's would still hold." },
+      { who: "If you care about constitutional language and what's on the books", what: "The 2008 language is unenforceable but still in the constitution. Prop 3 cleans it up." },
+      { who: "If you're worried about taxes or budget impact", what: "There isn't any. Prop 3 has zero fiscal cost — it's a symbolic and legal correction." }
+    ]
+  },
+  {
+    number: 4,
+    title: "Borrow $10 billion for climate, water, and wildfire programs",
+    topic: "Environment / Bonds",
+    summary: "Authorizes $10 billion in state bonds for drinking water, groundwater, wildfire prevention, sea level rise, extreme heat, and other climate-related programs. Repayment would cost about $400 million annually for 40 years.",
+    sourceText: "Authorizes $10 billion in state general obligation bonds for water, wildfire prevention, drought, flooding, extreme heat mitigation, biodiversity, climate resilience, and clean energy projects. Allocations include $3.8 billion for drinking water and groundwater, $1.5 billion for wildfire and forest programs, and $1.2 billion for sea level rise. Fiscal Impact: Increased state costs of about $400 million annually for 40 years to repay the bond.",
+    citation: "California Legislative Analyst's Office, Proposition 4 (2024)",
+    supportText: "California faces compounding climate threats: drought, wildfire, sea level rise, extreme heat. State budget cuts have reduced ongoing funding for these programs. The bond would restore some of that funding, especially for drinking water improvements that affect over a million Californians without reliable access to clean water.",
+    supportWho: "Supporters: Sierra Club California, environmental justice coalitions, California Professional Firefighters, water districts",
+    opposeText: "Critics argue California has authorized billions in environmental bonds in recent years and the state should fund these programs from existing revenue rather than additional debt. They point to the long-term cost of bond interest, and to the breadth of categories the funds would cover, which they say weakens accountability.",
+    opposeWho: "Opposed: Howard Jarvis Taxpayers Association, some fiscal conservatives",
+    outcome: "passed",
+    voteShare: "59.8% Yes / 40.2% No",
+    outcomeText: "California voters approved Prop 4, authorizing $10 billion in climate-related bond spending.",
+    plainEnglish: "Proposition 4 lets California borrow $10 billion for climate-related projects: clean drinking water, groundwater protection, wildfire prevention, sea level rise mitigation, and extreme heat programs. Repayment costs about $400 million per year for 40 years. The largest categories are drinking water ($3.8 billion) and wildfire/forest programs ($1.5 billion).",
+    tellMeMore: "What a basic summary leaves out: the drinking water funding is more targeted than it sounds. Roughly a million Californians — disproportionately in the Central Valley and rural Latino communities — lack reliable access to clean water due to nitrate contamination (from agriculture), arsenic, and aging infrastructure. The $3.8B is meant to address those specific gaps, not water everywhere. The wildfire money splits between prevention (vegetation management, fuel breaks) and post-fire restoration. Some categories overlap with federal Inflation Reduction Act funds, so practical impact depends on how California stacks the funding. With 40 years of interest, total taxpayer cost is closer to $16B.",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'no' },
+      { source: 'Sierra Club California', category: 'advocacy', position: 'yes' },
+      { source: 'CA Professional Firefighters', category: 'labor', position: 'yes' },
+      { source: 'Howard Jarvis Taxpayers Association', category: 'advocacy', position: 'no' },
+      { source: 'Natural Resources Defense Council', category: 'advocacy', position: 'yes' },
+    ],
+    whyItMatters: [
+      { who: "If you live in California (especially inland or near forests)", what: "Wildfire risk affects insurance rates, evacuations, and air quality in much of the state. $1.5 billion of this goes to wildfire and forest programs." },
+      { who: "If you or your family rely on well water or live in agricultural areas", what: "$3.8 billion is for drinking water and groundwater — over a million Californians don't have reliable access to clean water, mostly in the Central Valley and rural areas." },
+      { who: "If you're a coastal renter or homeowner", what: "$1.2 billion goes to sea level rise programs. San Diego, the Bay Area, and LA all have coastal infrastructure at risk." }
+    ]
+  },
+  {
+    number: 5,
+    title: "Lower the voter-approval threshold for local housing and infrastructure bonds to 55%",
+    topic: "Constitutional Amendment / Housing",
+    summary: "Reduces the voter approval requirement from two-thirds (66.67%) to 55% for local government bonds funding affordable housing and certain public infrastructure. Currently, school bonds already pass at 55%; this would extend that lower threshold to other categories.",
+    sourceText: "Allows local bonds for affordable housing and public infrastructure to pass with 55% voter approval, instead of the current two-thirds (66.67%) requirement. Constitutional amendment. Fiscal Impact: Increased local borrowing for affordable housing and public infrastructure, by amounts depending on which jurisdictions chose to pursue bonds.",
+    citation: "California Legislative Analyst's Office, Proposition 5 (2024)",
+    supportText: "The two-thirds requirement makes it very difficult to pass local infrastructure bonds, even with strong majority support. Many measures fail with 60–66% approval. Lowering the threshold to 55% (matching school bonds) would let local communities address affordable housing and infrastructure needs they currently can't fund.",
+    supportWho: "Supporters: California League of Cities, affordable housing advocates, California Democratic Party",
+    opposeText: "Opponents argue that the two-thirds requirement protects taxpayers from bond debt that they will repay through property taxes for decades. They say lowering the threshold makes it easier to pass bonds without strong community consensus. The Howard Jarvis Taxpayers Association called it 'a tax increase masquerading as housing policy.'",
+    opposeWho: "Opposed: Howard Jarvis Taxpayers Association, California Republican Party, taxpayer advocacy groups",
+    outcome: "failed",
+    voteShare: "44.4% Yes / 55.6% No",
+    outcomeText: "California voters rejected Prop 5; the two-thirds threshold remains in place for local infrastructure bonds.",
+    plainEnglish: "Proposition 5 would have made it easier for local governments (cities and counties) to borrow money for affordable housing and infrastructure projects. Currently, those local bonds need approval from two-thirds of voters. Prop 5 would have lowered that to 55%. School bonds already pass at the lower 55% threshold; this would extend that to other categories.",
+    tellMeMore: "What a basic summary leaves out: the two-thirds requirement traces back to Prop 13 in 1978, which capped property taxes and required supermajority approval for local tax measures. School bonds were exempted in 2000 (Prop 39), which led to a wave of school construction. Prop 5 would have applied that same exemption to housing and other infrastructure. Historical data shows roughly a third of local bond measures get 60–66% support — they would have passed under Prop 5 but fail under the current two-thirds rule. Note Prop 5 doesn't propose any specific bond — it changes the threshold for future ones, which means actual impact depends on what local governments choose to put on future ballots.",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'no' },
+      { source: 'League of California Cities', category: 'government', position: 'yes' },
+      { source: 'Howard Jarvis Taxpayers Association', category: 'advocacy', position: 'no' },
+      { source: 'CA Apartment Association', category: 'business', position: 'no' },
+      { source: 'CA Chamber of Commerce', category: 'business', position: 'no' },
+    ],
+    whyItMatters: [
+      { who: "If you rent in a California city with a housing shortage", what: "Local affordable housing bonds frequently fail at the 60-66% level — high majorities, but not two-thirds. Prop 5 would have let those measures pass at 55% instead." },
+      { who: "If you own property and worry about local property tax increases", what: "Bond debt is repaid through property taxes. Lowering the threshold means more bonds could pass — meaning, in practice, more taxes." },
+      { who: "If you live in a city with old infrastructure (water, sewer, transit)", what: "Local infrastructure bonds for things like water systems also currently need two-thirds. Prop 5 would have lowered that bar." }
+    ]
+  },
+  {
+    number: 6,
+    title: "End involuntary servitude as criminal punishment",
+    topic: "Criminal Justice / Constitutional Amendment",
+    summary: "Removes language from the California Constitution that allows involuntary servitude as punishment for a crime. Would make work assignments in state prisons voluntary rather than required.",
+    sourceText: "Removes existing language in the California Constitution that allows involuntary servitude as punishment for a crime. Prohibits the state from punishing incarcerated persons by forced labor. Fiscal Impact: Potential increased costs (likely no more than tens of millions of dollars annually) and additional flexibility for the state corrections system.",
+    citation: "California Legislative Analyst's Office, Proposition 6 (2024)",
+    supportText: "California's constitution contains a provision dating to the post-Civil War era that allows forced labor as criminal punishment — a remnant of slavery's legal architecture. The California Reparations Task Force recommended removing it. Other states (Nevada, Oregon, Alabama, Utah, Tennessee, Vermont) have done the same. Voluntary work programs would remain.",
+    supportWho: "Supporters: California Black Legislative Caucus, ACLU, Anti-Recidivism Coalition, labor unions, California Democratic Party",
+    opposeText: "Some opponents argued that removing forced-labor authority could disrupt prison operations and increase costs. Critics also said the ballot title and summary did not clearly explain the connection to slavery, leading some voters to be uncertain what they were voting on. Advocates of the measure later attributed its narrow defeat partly to ballot language.",
+    opposeWho: "Opposed: California Correctional Peace Officers Association, some law enforcement groups",
+    outcome: "failed",
+    voteShare: "46.4% Yes / 53.6% No",
+    outcomeText: "California voters narrowly rejected Prop 6; involuntary servitude as criminal punishment remains constitutionally permitted in California.",
+    plainEnglish: "Proposition 6 would have removed language from the California constitution that lets the state require people in prison to work as part of their punishment. The provision dates to the post-Civil War era. Prop 6 would have made prison work voluntary instead of mandatory. Several other states have made similar changes recently.",
+    tellMeMore: "What a basic summary leaves out: the wages. California pays incarcerated workers between roughly $0.08 and $0.74 per hour for prison jobs (firefighting, manufacturing, food service). Prop 6 would NOT have set a wage floor — it would have made the work voluntary, with the option to choose education, rehabilitation, or treatment programs instead. In states that passed similar measures (Colorado 2018, Nebraska 2020), implementation has been slow and contested in court — often the practical change is smaller than expected because most prison work was technically already 'voluntary' on paper. The constitutional language change is more symbolic than operational, but supporters argue the symbol matters.",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'no-position' },
+      { source: 'ACLU of California', category: 'advocacy', position: 'yes' },
+      { source: 'CA Black Legislative Caucus', category: 'government', position: 'yes' },
+      { source: 'Anti-Recidivism Coalition', category: 'advocacy', position: 'yes' },
+      { source: 'CA Correctional Peace Officers Assoc', category: 'labor', position: 'no' },
+    ],
+    whyItMatters: [
+      { who: "If you or someone you know has been incarcerated", what: "Currently, refusing a prison work assignment can result in disciplinary action. Prop 6 would have removed that — work would be voluntary, with the option to prioritize education or rehabilitation programs instead." },
+      { who: "If you care about how the state's constitution reads", what: "California's constitution still contains a 'slavery exception' clause from the 1800s. Prop 6 would have removed it. Nevada, Oregon, Alabama, Utah, Tennessee, Vermont have already done the same." },
+      { who: "If you care about state spending", what: "The Legislative Analyst's Office estimated potential cost increases of up to tens of millions of dollars annually if work assignments became voluntary." }
+    ]
+  },
+  {
+    number: 32,
+    title: "Raise the state minimum wage to $18 per hour",
+    topic: "Labor / Wages",
+    summary: "Raises California's minimum wage to $18/hour, phased in based on employer size. Currently $16/hour. Future increases would track inflation. Fast-food workers already make $20; certain healthcare workers will eventually reach $25.",
+    sourceText: "Raises minimum wage to $18 per hour by 2026 and adjusts the rate annually based on the cost of living. Phase-in: $17/hour in 2025 and $18/hour in 2026 for employers with 26 or more employees. Smaller employers phase in one year later. Fiscal Impact: Unclear change in annual state and local tax revenues, with potential decrease as low-wage workers shift to higher-paid jobs and prices increase.",
+    citation: "California Legislative Analyst's Office, Proposition 32 (2024)",
+    supportText: "About two million California workers earn at or near minimum wage. The current $16/hour minimum is below what fast-food workers ($20) and some healthcare workers (eventually $25) earn. Raising the floor would help these workers afford rising costs of living, especially housing.",
+    supportWho: "Supporters: Service Employees International Union (SEIU), California Labor Federation, anti-poverty groups",
+    opposeText: "Opponents — including small business and restaurant associations — argue that another minimum wage increase will raise costs for businesses, leading to price increases for consumers, reduced hours, or job losses, especially in lower-margin industries. They cite recent fast-food wage increases as already creating cost pressure.",
+    opposeWho: "Opposed: California Chamber of Commerce, California Restaurant Association, National Federation of Independent Business",
+    outcome: "failed",
+    voteShare: "49.2% Yes / 50.8% No",
+    outcomeText: "California voters narrowly rejected Prop 32; the state minimum wage remains $16 per hour.",
+    plainEnglish: "Proposition 32 would have raised California's minimum wage from $16 to $18 per hour, phased in over 2025–2026 depending on employer size, and adjusted for inflation in future years. Fast-food workers already make $20 and some healthcare workers are scheduled to reach $25. Prop 32 would have raised the general minimum to $18.",
+    tellMeMore: "What a basic summary leaves out: the practical gap is smaller than the headline. California's minimum wage already adjusts for inflation under existing law (SB 3, 2016) — it was scheduled to reach roughly $16.50 in 2025 even without Prop 32. So the real difference is closer to $16.50 → $18, not $16 → $18. Also worth noting: the industry-specific minimums are governed by separate laws — the $20 fast-food minimum (AB 1228) and the eventual $25 healthcare minimum (SB 525) are not affected by Prop 32. The fiscal impact is genuinely contested: more income to low-wage workers means more tax revenue, but if hours are cut or businesses close, less. The Legislative Analyst's Office labeled the net effect 'unclear.'",
+    priority: true,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'no' },
+      { source: 'SEIU California', category: 'labor', position: 'yes' },
+      { source: 'CA Labor Federation', category: 'labor', position: 'yes' },
+      { source: 'CA Chamber of Commerce', category: 'business', position: 'no' },
+      { source: 'CA Restaurant Association', category: 'business', position: 'no' },
+      { source: 'National Federation of Independent Business', category: 'business', position: 'no' },
+    ],
+    whyItMatters: [
+      { who: "If you work a minimum-wage or near-minimum-wage job (retail, on-campus, food service)", what: "About 2 million Californians earn at or near the minimum. A $2/hr raise on a 20-hour-a-week job is roughly $2,000/year more before taxes." },
+      { who: "If you work in fast food or healthcare", what: "You already have separate higher minimums ($20 fast food, eventually $25 healthcare). Prop 32 doesn't change those — it raises the general floor." },
+      { who: "If you're a small-business owner or worried about prices", what: "Opponents argued higher wages mean higher prices at restaurants, retail, and other low-margin businesses. Whether that's true at $18/hr (vs $16/hr) is contested." }
+    ]
+  },
+  {
+    number: 33,
+    title: "Allow local governments to expand rent control",
+    topic: "Housing / Rent Control",
+    summary: "Repeals the Costa-Hawkins Rental Housing Act (1995), which currently prevents California cities and counties from imposing rent control on housing built after February 1995, or on single-family homes. Would allow local governments to expand rent control if they choose.",
+    sourceText: "Repeals the Costa-Hawkins Rental Housing Act of 1995, which limits the kinds of rent control laws cities and counties can impose. Allows local governments to enact rent control on properties first occupied after February 1, 1995, and on single-family homes. Fiscal Impact: Potential reduction in state and local revenues of tens of millions of dollars per year over time, depending on local government actions.",
+    citation: "California Legislative Analyst's Office, Proposition 33 (2024)",
+    supportText: "California has the second-highest rents in the nation. Costa-Hawkins prevents most cities from extending rent control to newer buildings or single-family homes, even when residents support it. Prop 33 would let local governments decide what rent control they want. It does not require any city to impose new rent control — it only allows them to.",
+    supportWho: "Supporters: AIDS Healthcare Foundation (sponsor), tenant advocacy groups, ACLU of California, some local elected officials",
+    opposeText: "Opponents — including most major housing economists, developers, and the California Apartment Association — argue rent control reduces housing supply by discouraging new construction and maintenance. They cite studies suggesting rent control increases gentrification and housing costs over time. Governor Newsom and most major newspapers opposed it.",
+    opposeWho: "Opposed: California Apartment Association, California Realtors, Building Industry Association, Governor Newsom, most major California newspaper editorial boards",
+    outcome: "failed",
+    voteShare: "39.6% Yes / 60.4% No",
+    outcomeText: "California voters rejected Prop 33; Costa-Hawkins remains in place. This was the third time a similar measure has failed since 2018.",
+    plainEnglish: "Proposition 33 would have repealed a 1995 state law called the Costa-Hawkins Rental Housing Act. That law prevents California cities from putting rent control on buildings built after February 1995 or on single-family homes. Prop 33 would have let local governments decide what kind of rent control to enact. It did not require any city to expand rent control — it only removed the state-level limit on what they could do.",
+    tellMeMore: "What a basic summary leaves out: this is the THIRD time a Costa-Hawkins repeal has been on the California ballot (Prop 10 in 2018, Prop 21 in 2020, Prop 33 in 2024 — all failed, all funded by AIDS Healthcare Foundation). The political coalition opposing it has been remarkably stable: state Democrats including the governor plus the real estate industry. Crucially, Prop 33 does NOT impose rent control anywhere — it removes the state cap on what cities CAN do. Whether your specific city would have used the new authority is a separate political question and most California cities probably wouldn't have moved aggressively. Most housing economists across the political spectrum agree rent control reduces new construction over time; the debate is whether the local-control benefit outweighs that supply effect.",
+    priority: true,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'no' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'no' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'no' },
+      { source: 'California Democratic Party', category: 'party', position: 'no-position' },
+      { source: 'California Republican Party', category: 'party', position: 'no' },
+      { source: 'Governor Gavin Newsom', category: 'government', position: 'no' },
+      { source: 'AIDS Healthcare Foundation (sponsor)', category: 'advocacy', position: 'yes' },
+      { source: 'ACLU of California', category: 'advocacy', position: 'yes' },
+      { source: 'Tenants Together', category: 'advocacy', position: 'yes' },
+      { source: 'CA Apartment Association', category: 'business', position: 'no' },
+      { source: 'CA Association of Realtors', category: 'business', position: 'no' },
+    ],
+    whyItMatters: [
+      { who: "If you rent in California (especially newer buildings)", what: "Right now, your apartment can only be rent-controlled if it was first occupied before February 1995. Most newer student-oriented housing isn't covered. Prop 33 would have let your city change that — though most cities probably wouldn't have." },
+      { who: "If you rent a single-family home or duplex", what: "Costa-Hawkins specifically excludes single-family homes from rent control. Prop 33 would have let cities decide whether to include them." },
+      { who: "If you're a future landlord, or your family owns rental property", what: "More cities would have had the option to impose stricter rent caps. Whether your specific city would have done so depends on local politics." },
+      { who: "If you care about housing supply", what: "Most housing economists argue rent control reduces new construction over time. Whether the local-control benefit outweighs that effect is genuinely contested." }
+    ]
+  },
+  {
+    number: 34,
+    title: "Require certain healthcare providers to spend prescription drug program revenues on patient care",
+    topic: "Health Care / Drug Pricing",
+    summary: "Requires certain large healthcare entities — those that participate in the federal 340B drug discount program and meet specific size and spending criteria — to spend at least 98% of program revenue on direct patient care.",
+    sourceText: "Requires certain healthcare providers participating in the federal 340B drug discount program to spend at least 98% of program revenue on direct patient care. Permanent loss of nonprofit and tax-exempt status if found in violation. Fiscal Impact: Possible increase in state taxes paid by certain healthcare providers, in the millions of dollars annually.",
+    citation: "California Legislative Analyst's Office, Proposition 34 (2024)",
+    supportText: "Supporters argue that some entities receiving federal drug discounts intended to help low-income patients have used revenue for unrelated activities, including political campaigning. The measure would ensure that program revenue actually reaches patient care, as Congress originally intended.",
+    supportWho: "Supporters: California Apartment Association (primary funder), some patient advocacy groups",
+    opposeText: "Opponents — including the AIDS Healthcare Foundation, the measure's primary target — argue that Prop 34 was specifically designed to financially crippling one organization (AHF) that has funded ballot measures opposed by the apartment industry, including Prop 33. They call it a 'revenge initiative' that uses drug-pricing language to disguise a political attack.",
+    opposeWho: "Opposed: AIDS Healthcare Foundation, ACLU, some labor groups, California Democratic Party",
+    outcome: "passed",
+    voteShare: "50.9% Yes / 49.1% No",
+    outcomeText: "California voters narrowly approved Prop 34. Its constitutionality may be challenged in court given how narrowly it targets specific organizations.",
+    plainEnglish: "Proposition 34 requires certain large healthcare entities — specifically those participating in a federal drug-discount program called 340B and meeting other size criteria — to spend at least 98% of their drug-program revenue on direct patient care, with loss of tax-exempt status as a penalty. Critics note the eligibility criteria appear designed to apply primarily to one organization (the AIDS Healthcare Foundation) that has funded competing ballot measures.",
+    tellMeMore: "What a basic summary leaves out: the eligibility criteria are unusually narrow. To be subject to Prop 34, an entity must (a) participate in 340B, (b) operate multifamily housing as a landlord, (c) spend over $100M on something other than direct patient care, and (d) have over $100,000 in HUD violations. Critics argue these criteria appear to apply primarily or exclusively to the AIDS Healthcare Foundation — the same organization that has sponsored three failed rent-control ballot measures (Props 10, 21, and 33), all opposed by the apartment industry. The California Apartment Association funded Prop 34. Multiple legal scholars have called Prop 34 'the most narrowly targeted ballot measure in California history' and constitutional challenges are likely.",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'no' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'no' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'no' },
+      { source: 'California Democratic Party', category: 'party', position: 'no' },
+      { source: 'ACLU of California', category: 'advocacy', position: 'no' },
+      { source: 'AIDS Healthcare Foundation (target)', category: 'advocacy', position: 'no' },
+      { source: 'CA Apartment Association (funder)', category: 'business', position: 'yes' },
+      { source: 'CA Nurses Association', category: 'labor', position: 'no' },
+    ],
+    whyItMatters: [
+      { who: "If you've used HIV/AIDS care, low-income clinics, or 340B-funded services", what: "The largest target organization, AIDS Healthcare Foundation, is one of the biggest providers of HIV care in California. Critics argue Prop 34 could affect their ability to operate." },
+      { who: "If you care about how ballot measures get used in California", what: "Prop 34 was funded by the California Apartment Association, who also opposed Prop 33 (rent control). The eligibility criteria appear narrowly drawn — many viewed it as a 'revenge measure' targeting an organization that backs measures the apartment industry opposes." },
+      { who: "If you think nonprofits should focus their drug-discount revenue on patients", what: "That's the stated purpose. Whether the targeting is fair is the contested part." }
+    ]
+  },
+  {
+    number: 35,
+    title: "Make the existing tax on managed healthcare plans permanent",
+    topic: "Health Care / Taxes",
+    summary: "Makes permanent an existing tax (the Managed Care Organization or MCO tax) on healthcare plans, set to expire in 2026. Restricts how the resulting revenue can be spent — primarily on Medi-Cal services.",
+    sourceText: "Makes permanent the existing tax on managed care organizations. Requires revenues from the tax to be used for specified Medi-Cal services. Restricts the legislature's ability to use these funds for other purposes. Fiscal Impact: Annual state revenues of about $7 billion to $8 billion, used to support Medi-Cal payments to providers.",
+    citation: "California Legislative Analyst's Office, Proposition 35 (2024)",
+    supportText: "Medi-Cal — California's Medicaid program — covers 14 million low-income Californians but pays providers among the lowest rates in the country. The MCO tax raises billions for Medi-Cal. Prop 35 makes that funding source permanent and protects it from being diverted to plug other budget holes, ensuring stable funding for low-income healthcare.",
+    supportWho: "Supporters: California Medical Association, California Hospital Association, Planned Parenthood, California Dental Association, broad coalition",
+    opposeText: "Some smaller healthcare players argued the funding distribution favors large hospital systems over community providers and federally qualified health centers. The Legislative Analyst's Office also cautioned that constitutionally restricting how the legislature can spend funds reduces budget flexibility in future fiscal crises.",
+    opposeWho: "Opposed: California League of Women Voters (no position originally; raised flexibility concerns), some safety-net clinics, some fiscal conservatives",
+    outcome: "passed",
+    voteShare: "67.5% Yes / 32.5% No",
+    outcomeText: "California voters strongly approved Prop 35, making the MCO tax permanent.",
+    plainEnglish: "Proposition 35 makes a tax on managed-care health plans permanent, instead of expiring in 2026 as scheduled. The tax raises about $7-8 billion per year, and Prop 35 requires that revenue to be used specifically for Medi-Cal — California's Medicaid program covering low-income residents — rather than being available for the general budget.",
+    tellMeMore: "What a basic summary leaves out: the MCO tax is a complex federal-state financing trick. The state taxes managed-care plans, then spends the revenue on Medi-Cal payments to those same plans. Because of how federal Medicaid matching works, the federal government essentially refunds a large portion to California — meaning the net cost to plans is much smaller than the headline tax. This is why managed-care plans actually SUPPORT the tax: it brings in matching federal dollars that ultimately benefit them. The tax requires periodic federal approval to keep working. The reason supporters wanted permanence: in past budget crunches, the legislature has redirected MCO revenue to plug general fund holes instead of using it for Medi-Cal. Prop 35 locks the spending.",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'yes' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'yes' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'yes' },
+      { source: 'California Democratic Party', category: 'party', position: 'yes' },
+      { source: 'California Republican Party', category: 'party', position: 'yes' },
+      { source: 'California Medical Association', category: 'advocacy', position: 'yes' },
+      { source: 'California Hospital Association', category: 'advocacy', position: 'yes' },
+      { source: 'Planned Parenthood Affiliates of CA', category: 'advocacy', position: 'yes' },
+      { source: 'League of Women Voters CA', category: 'advocacy', position: 'no-position' },
+    ],
+    whyItMatters: [
+      { who: "If you or your family use Medi-Cal", what: "Medi-Cal covers about 14 million Californians (a third of the state). This funding helps the state pay providers — doctors, hospitals, clinics — who treat Medi-Cal patients. Without it, those payment rates could drop." },
+      { who: "If you're a healthcare worker or going into healthcare", what: "Doctors and hospitals that treat Medi-Cal patients have been paid below cost for decades. The MCO tax revenue helps narrow that gap." },
+      { who: "If you care about state budget flexibility", what: "Prop 35 constitutionally restricts how this $7-8B/year can be spent. The Legislative Analyst's Office cautioned that locking in spending categories reduces flexibility in future budget crises." }
+    ]
+  },
+  {
+    number: 36,
+    title: "Increase penalties for theft and drug crimes; create treatment-mandated court program",
+    topic: "Criminal Justice / Sentencing",
+    summary: "Partially reverses Proposition 47 (2014) by reclassifying certain drug and theft offenses as felonies (instead of misdemeanors), increasing some sentences, and creating a 'treatment-mandated felony' category requiring drug treatment for repeat offenders.",
+    sourceText: "Allows felony charges for possession of certain drugs and for thefts under $950 if defendant has two prior theft convictions. Increases sentences for some drug and theft crimes. Creates a 'treatment-mandated felony' category for certain drug crimes, requiring participation in drug treatment as alternative to prison. Fiscal Impact: Increased state and local correctional and court costs likely in the hundreds of millions of dollars annually.",
+    citation: "California Legislative Analyst's Office, Proposition 36 (2024)",
+    supportText: "Supporters argue that Prop 47 (2014) reduced consequences for theft and drug crimes too far, contributing to retail theft and homelessness driven by addiction. Prop 36 restores stronger penalties for repeat offenders and creates a path to drug treatment for people facing felony charges. Bay Area progressive cities including San Francisco supported it.",
+    supportWho: "Supporters: California District Attorneys Association, major retailers (Walmart, Target, Home Depot), several big-city mayors including London Breed, California Republican Party",
+    opposeText: "Opponents — including Governor Newsom and most legislative Democrats — argue Prop 36 reverses progress on reducing California's prison population without addressing root causes of theft and addiction. They cite costs in the hundreds of millions annually and concerns that reclassification will disproportionately affect Black and Latino communities, repeating mass-incarceration patterns of the 1990s.",
+    opposeWho: "Opposed: Governor Gavin Newsom, California Democratic Party, ACLU, California Public Defenders Association, criminal justice reform groups",
+    outcome: "passed",
+    voteShare: "68.4% Yes / 31.6% No",
+    outcomeText: "California voters strongly approved Prop 36, partially reversing Prop 47's sentencing reductions.",
+    plainEnglish: "Proposition 36 partially undoes Proposition 47, which voters passed in 2014 to make some drug and theft crimes misdemeanors instead of felonies. Prop 36 reclassifies certain repeat theft and drug offenses back to felonies, lengthens some sentences, and creates a new 'treatment-mandated' category that requires drug treatment as part of sentencing for some drug offenses. The Legislative Analyst's Office estimates costs of hundreds of millions of dollars annually.",
+    tellMeMore: "What a basic summary leaves out: the specifics of what Prop 47 did and what Prop 36 changes. Prop 47 (2014) raised the felony theft threshold from $400 to $950 and reduced certain drug possession charges to misdemeanors. Prop 36 doesn't fully reverse this — instead it creates a 'third strike' rule: a third theft offense (with two priors) becomes a felony. The 'treatment-mandated felony' is a novel mechanism: someone faces a felony charge that can be dismissed if they complete a court-ordered drug treatment program. Critics argue this only works if there's actually treatment capacity (there isn't enough today) and if the alternative isn't just prison. Notable: this passed in San Francisco — typically a progressive city — by wide margins, suggesting voter sentiment shifted on retail theft and street drug crime in particular.",
+    priority: false,
+    endorsements: [
+      { source: 'LA Times Editorial Board', category: 'media', position: 'no' },
+      { source: 'SF Chronicle Editorial Board', category: 'media', position: 'no' },
+      { source: 'Sacramento Bee Editorial Board', category: 'media', position: 'no' },
+      { source: 'California Democratic Party', category: 'party', position: 'no' },
+      { source: 'California Republican Party', category: 'party', position: 'yes' },
+      { source: 'Governor Gavin Newsom', category: 'government', position: 'no' },
+      { source: 'ACLU of California', category: 'advocacy', position: 'no' },
+      { source: 'CA Public Defenders Association', category: 'advocacy', position: 'no' },
+      { source: 'CA District Attorneys Association', category: 'advocacy', position: 'yes' },
+      { source: 'San Francisco Mayor London Breed', category: 'government', position: 'yes' },
+      { source: 'Walmart, Target, Home Depot (funders)', category: 'business', position: 'yes' },
+    ],
+    whyItMatters: [
+      { who: "If you or someone you know struggles with addiction", what: "Prop 36 creates a 'treatment-mandated felony' — for some drug crimes, defendants can choose drug treatment instead of prison. Critics argue under-funded treatment programs make this an empty choice." },
+      { who: "If you've been frustrated by retail theft or homelessness in your city", what: "Supporters argued Prop 47's reduced penalties contributed to retail theft and unaddressed addiction. Prop 36 reclassifies some repeat theft offenses (under $950) as felonies." },
+      { who: "If you care about California's prison population or racial disparities in incarceration", what: "Critics — including the ACLU and California Public Defenders — argue Prop 36 will increase the prison population and disproportionately affect Black and Latino Californians, repeating mass-incarceration patterns of the 1990s." },
+      { who: "If you pay California taxes", what: "The Legislative Analyst's Office estimates increased prison and court costs in the hundreds of millions of dollars annually." }
+    ]
+  }
+];
+
+
+
+// =========================================================
+// COUNTIES — full ballot scope per county
+// Curated for the 5 largest CA counties (~50% of CA voters).
+// For Nov 2024. Other counties get a generic structure +
+// link to their official sample ballot.
+// =========================================================
+const COUNTIES = {
+  'san-diego': {
+    name: 'San Diego County',
+    pop: '~3.3M residents',
+    sosLink: 'https://www.sdvote.com',
+    sampleBallotLink: 'https://www.sdvote.com/',
+    sampleBallotLabel: "San Diego County Registrar — find your sample ballot from the homepage",
+    races: [
+      { type: 'Federal', items: [
+        '<strong>U.S. President</strong> — Harris (D) vs Trump (R) plus third parties',
+        '<strong>U.S. Senate</strong> — Adam Schiff (D) vs Steve Garvey (R), both for full term and to fill the rest of Feinstein\'s term',
+        '<strong>U.S. House</strong> — your district is one of CA-48 (Issa), CA-49 (Levin/Maryott), CA-50 (Peters/Schmidt), CA-51 (Jacobs/Wells), or CA-52 (Vargas)',
+      ]},
+      { type: 'State Legislature', items: [
+        '<strong>State Assembly</strong> — your district varies; SD County spans roughly AD 74–80',
+        '<strong>State Senate</strong> — only some districts on this ballot (even-numbered SD seats)',
+      ]},
+      { type: 'County races', items: [
+        '<strong>County Supervisor, District 4</strong> — Monica Montgomery Steppe vs challengers',
+        '<strong>Sheriff</strong> — Kelly Martinez (incumbent) vs Charles "Chuck" Battle',
+      ]},
+      { type: 'Local races (varies by city)', items: [
+        '<strong>San Diego City Council</strong> — Districts 1, 3, 5, 7, 9 elections',
+        '<strong>San Diego Unified School Board</strong> — trustee elections in Sub-districts B, C, D',
+        '<strong>Mayor</strong> — runoffs in some smaller cities (Chula Vista, etc.)',
+      ]},
+      { type: 'Local measures', items: [
+        '<strong>Measure G (City of San Diego)</strong> — half-cent sales tax for transportation/road repair',
+        '<strong>Measure E (City of San Diego)</strong> — strong mayor / charter cleanup',
+        '<strong>School & community college bonds</strong> in some districts',
+      ]},
+      { type: 'Judicial', items: [
+        '<strong>Superior Court Judges</strong> — typically retention votes, mostly uncontested',
+      ]},
+    ],
+  },
+  'los-angeles': {
+    name: 'Los Angeles County',
+    pop: '~10M residents (largest in CA)',
+    sosLink: 'https://www.lavote.gov',
+    sampleBallotLink: 'https://www.lavote.gov/',
+    sampleBallotLabel: "LA County elections homepage — find sample ballot from the menu",
+    races: [
+      { type: 'Federal', items: [
+        '<strong>U.S. President</strong>',
+        '<strong>U.S. Senate</strong> — Adam Schiff (D) vs Steve Garvey (R)',
+        '<strong>U.S. House</strong> — LA spans CA-26 through CA-44; your district depends on neighborhood',
+      ]},
+      { type: 'State Legislature', items: [
+        '<strong>State Assembly</strong> — multiple districts',
+        '<strong>State Senate</strong> — even-numbered SD seats',
+      ]},
+      { type: 'County races', items: [
+        '<strong>LA County District Attorney</strong> — Nathan Hochman vs George Gascón (incumbent)',
+        '<strong>LA County Board of Supervisors, Districts 4 & 5</strong>',
+      ]},
+      { type: 'Local races (LA City)', items: [
+        '<strong>LA City Council</strong> — Districts 2, 4, 6, 8, 10, 14 election',
+        '<strong>LAUSD Board</strong> — some seats up',
+      ]},
+      { type: 'Local measures', items: [
+        '<strong>Measure A (LA County)</strong> — permanent half-cent sales tax for homelessness services (replaces Measure H)',
+        '<strong>Measure G (LA County)</strong> — county charter reforms (expand Board of Supervisors, elected county executive)',
+        '<strong>Measure ULA reforms</strong> in LA City',
+      ]},
+      { type: 'Judicial', items: [
+        '<strong>Superior Court Judges</strong> — multiple races',
+      ]},
+    ],
+  },
+  'san-francisco': {
+    name: 'San Francisco (City & County)',
+    pop: '~810K residents',
+    sosLink: 'https://sfelections.sfgov.org',
+    sampleBallotLink: 'https://sfelections.sfgov.org/',
+    sampleBallotLabel: "SF Department of Elections homepage",
+    races: [
+      { type: 'Federal', items: [
+        '<strong>U.S. President</strong>',
+        '<strong>U.S. Senate</strong> — Adam Schiff (D) vs Steve Garvey (R)',
+        '<strong>U.S. House</strong> — CA-11 (Pelosi) and CA-15 (Mullin) cover SF',
+      ]},
+      { type: 'County / Citywide', items: [
+        '<strong>SF Mayor</strong> — Daniel Lurie, London Breed (incumbent), Mark Farrell, Aaron Peskin, Ahsha Safaí (ranked-choice voting)',
+        '<strong>SF Board of Supervisors</strong> — Districts 1, 3, 5, 7, 9, 11',
+        '<strong>SF District Attorney</strong> — Brooke Jenkins (incumbent) vs Ryan Khojasteh',
+        '<strong>SF City Attorney</strong>, <strong>SF Sheriff</strong>',
+        '<strong>BART Board of Directors</strong> — some districts',
+      ]},
+      { type: 'Local measures (heavy)', items: [
+        '<strong>Many local props (A through O)</strong> — SF puts dozens on every ballot. Topics include taxes, charter amendments, transit, housing.',
+        '<strong>SFUSD (school) measures</strong> — bond and parcel tax measures',
+      ]},
+      { type: 'Judicial', items: [
+        '<strong>Superior Court Judges</strong> — some races',
+      ]},
+    ],
+  },
+  'orange': {
+    name: 'Orange County',
+    pop: '~3.2M residents',
+    sosLink: 'https://ocvote.gov',
+    sampleBallotLink: 'https://ocvote.gov/',
+    sampleBallotLabel: "Orange County Registrar homepage",
+    races: [
+      { type: 'Federal', items: [
+        '<strong>U.S. President</strong>',
+        '<strong>U.S. Senate</strong> — Adam Schiff (D) vs Steve Garvey (R)',
+        '<strong>U.S. House</strong> — CA-40 (Y. Kim), CA-45 (Steel vs Tran), CA-46 (Correa), CA-47 (Min vs Baugh) cover OC',
+      ]},
+      { type: 'State Legislature', items: [
+        '<strong>State Assembly</strong> — multiple OC districts',
+        '<strong>State Senate</strong> — some seats',
+      ]},
+      { type: 'County races', items: [
+        '<strong>OC Board of Supervisors</strong> — Districts 1 and 3',
+        '<strong>OC District Attorney</strong> — Todd Spitzer (incumbent) vs Pete Hardin',
+      ]},
+      { type: 'Local races', items: [
+        '<strong>Mayoral & city council races</strong> across OC cities',
+        '<strong>School board races</strong> — multiple districts',
+      ]},
+      { type: 'Judicial', items: [
+        '<strong>Superior Court Judges</strong>',
+      ]},
+    ],
+  },
+  'alameda': {
+    name: 'Alameda County (Oakland, Berkeley)',
+    pop: '~1.6M residents',
+    sosLink: 'https://www.acvote.org',
+    sampleBallotLink: 'https://www.acvote.org/',
+    sampleBallotLabel: "Alameda County Registrar homepage",
+    races: [
+      { type: 'Federal', items: [
+        '<strong>U.S. President</strong>',
+        '<strong>U.S. Senate</strong> — Adam Schiff (D) vs Steve Garvey (R)',
+        '<strong>U.S. House</strong> — CA-12 (Lateefah Simon vs Jennifer Tran — both Dems), CA-13, CA-14',
+      ]},
+      { type: 'County races (notable)', items: [
+        '<strong>Alameda County DA RECALL</strong> — vote on whether to recall Pamela Price',
+        '<strong>Oakland Mayor RECALL</strong> — vote on whether to recall Sheng Thao',
+        '<strong>Board of Supervisors</strong> — multiple districts',
+      ]},
+      { type: 'Local races', items: [
+        '<strong>Oakland City Council</strong> — multiple seats',
+        '<strong>Berkeley Mayor & City Council</strong>',
+        '<strong>School board seats</strong> in Oakland, Berkeley, other cities',
+      ]},
+      { type: 'Local measures', items: [
+        '<strong>Multiple Oakland measures</strong> — taxes, charter changes',
+        '<strong>Berkeley measures</strong> — typically housing-related',
+      ]},
+      { type: 'Judicial', items: [
+        '<strong>Superior Court Judges</strong>',
+      ]},
+    ],
+  },
+  'other': {
+    name: 'Other CA county / not listed',
+    pop: 'Visit your county registrar for the official sample ballot.',
+    sosLink: 'https://www.sos.ca.gov/elections/voter-registration/county-elections-offices',
+    sampleBallotLink: 'https://www.sos.ca.gov/elections/voter-registration/county-elections-offices',
+    sampleBallotLabel: "Find your county elections office (CA Secretary of State)",
+    note: "We haven't curated detailed local races for your county. Use the link below to find your county registrar's official sample ballot for your address.",
+    races: [
+      { type: 'You will likely also see (typical structure)', items: [
+        '<strong>Federal</strong> — President, U.S. Senate (Schiff vs Garvey), your U.S. House district',
+        '<strong>State Legislature</strong> — your State Assembly district, possibly your State Senate district',
+        '<strong>County</strong> — Board of Supervisors (some districts), possibly Sheriff, DA, other county offices',
+        '<strong>City / Local</strong> — mayor or city council in some cities, school board, special districts',
+        '<strong>Local measures</strong> — bonds, taxes, charter amendments specific to your area',
+        '<strong>Judicial</strong> — Superior Court judges, mostly retention votes',
+      ]},
+    ],
+  },
+};
+
+// =========================================================
+// VOTER PREP CHECKLIST — actionable steps with deep-link
+// CA Secretary of State tools. Generic enough to work across
+// elections; deadlines listed for the most recent CA general.
+// =========================================================
+const PREP_CHECKLIST = [
+  {
+    id: 'registered',
+    title: 'Am I registered to vote?',
+    why: "You can register or update your registration online if you have a CA driver's license or state ID. The deadline to register is 15 days before Election Day in California — but same-day conditional voter registration is also available at any county elections office or vote center.",
+    actions: [
+      { label: 'Check my registration status', url: 'https://voterstatus.sos.ca.gov', primary: true },
+      { label: 'Register / update online', url: 'https://registertovote.ca.gov', primary: true },
+    ],
+    deadline: 'CA registration deadline: 15 days before Election Day (or use same-day conditional voter registration at any county office on/before Election Day).',
+  },
+  {
+    id: 'mail-ballot',
+    title: 'Do I want to vote by mail?',
+    why: "Every active registered California voter is automatically mailed a ballot for every statewide election. You can vote it from home and return it by mail, drop box, or in person. If you didn't get one or moved recently, you can request one or replace it.",
+    actions: [
+      { label: 'Track my mail ballot', url: 'https://california.ballottrax.net/voter/', primary: true },
+      { label: 'Find a drop box', url: 'https://caearlyvoting.sos.ca.gov', primary: false },
+    ],
+    deadline: 'CA mail ballots must be postmarked by Election Day and received within 7 days after.',
+  },
+  {
+    id: 'polling-place',
+    title: 'Where do I vote in person?',
+    why: "If you'd rather vote in person, you can go to any vote center in your county (in counties using the Voter's Choice Act model — most large counties) or your assigned polling place. Some counties open vote centers up to 10 days early.",
+    actions: [
+      { label: 'Find my polling place / vote center', url: 'https://caearlyvoting.sos.ca.gov', primary: true },
+      { label: 'Find my county registrar', url: 'https://www.sos.ca.gov/elections/voter-registration/county-elections-offices', primary: false },
+    ],
+    deadline: 'Polls are open 7am–8pm on Election Day. Many vote centers open earlier (10–4 days before).',
+  },
+  {
+    id: 'id-rules',
+    title: 'What do I need to bring?',
+    why: "California does NOT require photo ID to vote at the polls — that's a common misconception. The exception: if you're voting for the first time and registered by mail without providing your CA driver's license or last 4 of your SSN, you may be asked to show ID.",
+    actions: [
+      { label: 'Read CA voter ID rules', url: 'https://www.sos.ca.gov/elections/voter-registration/identification-document', primary: true },
+    ],
+  },
+  {
+    id: 'state-props',
+    title: "Have I read this election's state propositions?",
+    why: "You're already in the right tool for this — walk through all 10 California propositions, mark your lean on each, and your printable summary is your cheat sheet for the booth.",
+    actions: [
+      { label: 'Open the state propositions', url: '#/ballot', primary: true, internal: true },
+      { label: 'View my summary', url: '#/summary', primary: false, internal: true },
+    ],
+  },
+  {
+    id: 'local-ballot',
+    title: 'Have I researched the local races on my ballot?',
+    why: "Your ballot has more than just state props — federal races, local measures, school board, judges. Most voters skip these because there's no info. Pick your county on the home page or open the ballot scope tool.",
+    actions: [
+      { label: 'See my full ballot scope', url: '#/ballot', primary: true, internal: true },
+      { label: 'My county sample ballot', url: 'https://www.sos.ca.gov/elections/voter-registration/county-elections-offices', primary: false },
+    ],
+  },
+  {
+    id: 'plan',
+    title: "Do I have a plan for when I'll vote?",
+    why: "Voters who make a specific plan (when, how, where) are more likely to actually vote. Pick a time. If voting in person, check your polling place hours. If voting by mail, decide whether you'll return it by mail or drop box.",
+    actions: [
+      { label: 'Mark this done — I have a plan', url: '#', primary: true, internal: true, mark: true },
+    ],
+  },
+];
+
+// =========================================================
+// INTEREST → PROP MAPPING
+// =========================================================
+const INTEREST_PROPS = {
+  rent: [33, 5],
+  student: [2, 32, 33],
+  work: [32],
+  environment: [4],
+  taxes: [2, 4, 5, 35, 36],
+  justice: [6, 36],
+};
+const INTEREST_LABELS = {
+  rent: 'Renters',
+  student: 'Students',
+  work: 'Hourly workers',
+  environment: 'Environment',
+  taxes: 'Taxpayers',
+  justice: 'Criminal justice',
+};
+const INTEREST_REASONS = {
+  rent: 'Affects rent control where you live',
+  student: 'Affects students directly',
+  work: 'Affects hourly wages',
+  environment: 'Funds climate programs',
+  taxes: 'Spends or taxes state money',
+  justice: 'Changes criminal justice policy',
+};
+
+// =========================================================
+// SUGGESTED FOLLOWUPS — generic prompts that work for any prop
+// =========================================================
+const SUGGESTED_FOLLOWUPS = [
+  "What's the most common misconception about this?",
+  "Who would this affect first?",
+  "How is this different from current law?",
+  "What did the LAO say about cost?",
+];
+
+// =========================================================
+// STATE
+// =========================================================
+let state = {
+  apiKey: localStorage.getItem('vc_apikey') || '',
+  progress: JSON.parse(localStorage.getItem('vc_progress') || '{}'),
+  lean: JSON.parse(localStorage.getItem('vc_lean') || '{}'),
+  interests: JSON.parse(localStorage.getItem('vc_interests') || '[]'),
+  welcomeSeen: localStorage.getItem('vc_welcome_seen') === 'true',
+  cachedTellMore: JSON.parse(localStorage.getItem('vc_tellmore_cache') || '{}'),
+  county: localStorage.getItem('vc_county') || '',
+  prepDone: JSON.parse(localStorage.getItem('vc_prep_done') || '{}'),
+  currentPropNumber: null,
+  filter: 'all',
+};
+
+// =========================================================
+// ROUTING
+// =========================================================
+window.addEventListener('DOMContentLoaded', () => {
+  updateDemoBanner();
+  renderPriorityGrid();
+  if (!state.welcomeSeen) {
+    showWelcome();
+  } else {
+    handleRoute();
+  }
+});
+window.addEventListener('hashchange', handleRoute);
+
+function handleRoute() {
+  const hash = window.location.hash.replace('#/', '').replace('#', '') || 'home';
+  const parts = hash.split('/');
+  const page = parts[0];
+  const validPages = ['home', 'ballot', 'summary', 'about', 'prep'];
+  if (!validPages.includes(page)) { showPage('home'); return; }
+  showPage(page);
+  if (page === 'ballot') {
+    if (parts[1]) {
+      const propNum = parseInt(parts[1], 10);
+      const prop = PROPOSITIONS.find(p => p.number === propNum);
+      if (prop) { showPropDetail(propNum); return; }
+    }
+    showBallotList();
+  } else if (page === 'summary') {
+    renderSummary();
+  } else if (page === 'home') {
+    renderDashboard();
+  } else if (page === 'prep') {
+    renderPrepChecklist();
+  }
+}
+function navigate(page, sub) {
+  let hash = '#/' + page;
+  if (sub) hash += '/' + sub;
+  window.location.hash = hash;
+}
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === page);
+  });
+  closeMobileMenu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggleMobileMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+function closeMobileMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+// =========================================================
+// API KEY
+// =========================================================
+function updateDemoBanner() {
+  const banner = document.getElementById('demoBanner');
+  if (!banner) return;
+  if (state.apiKey) banner.classList.add('hidden'); else banner.classList.remove('hidden');
+}
+function openSetup() {
+  document.getElementById('setupOverlay').classList.remove('hidden');
+  document.getElementById('apiKeyInput').focus();
+}
+function closeSetup() { document.getElementById('setupOverlay').classList.add('hidden'); }
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key.startsWith('sk-ant-')) { alert('Anthropic API keys start with "sk-ant-".'); return; }
+  state.apiKey = key;
+  localStorage.setItem('vc_apikey', key);
+  closeSetup();
+  updateDemoBanner();
+}
+function resetProgress() {
+  if (confirm('Wipe all progress and leans on the ballot from this browser?')) {
+    state.progress = {};
+    state.lean = {};
+    state.cachedTellMore = {};
+    state.prepDone = {};
+    localStorage.removeItem('vc_progress');
+    localStorage.removeItem('vc_lean');
+    localStorage.removeItem('vc_tellmore_cache');
+    localStorage.removeItem('vc_prep_done');
+    if (window.location.hash.startsWith('#/summary')) renderSummary();
+    else if (window.location.hash.startsWith('#/ballot')) showBallotList();
+    alert('Progress and leans reset.');
+  }
+}
+
+// =========================================================
+// BALLOT LIST
+// =========================================================
+function showBallotList() {
+  document.getElementById('ballot-list').classList.remove('hidden');
+  document.getElementById('ballot-detail').classList.add('hidden');
+  renderBallotPageScope();
+  renderPropGrid();
+  if (!window.location.hash.startsWith('#/ballot')) {
+    window.location.hash = '#/ballot';
+  } else if (window.location.hash !== '#/ballot') {
+    window.history.replaceState(null, '', '#/ballot');
+  }
+}
+
+function getPriorityProps() {
+  // If user has interests, derive top 3 props from them.
+  // Otherwise fall back to default student-focused priority.
+  if (state.interests && state.interests.length > 0) {
+    const counts = {};
+    state.interests.forEach(interest => {
+      (INTEREST_PROPS[interest] || []).forEach(propNum => {
+        counts[propNum] = (counts[propNum] || 0) + 1;
+      });
+    });
+    const ranked = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([num]) => parseInt(num, 10));
+    if (ranked.length >= 3) return ranked.slice(0, 3);
+    // Fill in with default priorities if not enough
+    const defaults = PROPOSITIONS.filter(p => p.priority).map(p => p.number);
+    defaults.forEach(d => { if (!ranked.includes(d) && ranked.length < 3) ranked.push(d); });
+    return ranked.slice(0, 3);
+  }
+  return PROPOSITIONS.filter(p => p.priority).map(p => p.number);
+}
+
+function isPropPriority(propNum) {
+  return getPriorityProps().includes(propNum);
+}
+
+function renderPropGrid() {
+  const grid = document.getElementById('propGrid');
+  grid.innerHTML = '';
+  const priorities = getPriorityProps();
+  let visible = PROPOSITIONS.slice();
+  if (state.filter === 'priority') {
+    visible = visible.filter(p => priorities.includes(p.number));
+  } else if (state.filter === 'reviewed') {
+    visible = visible.filter(p => state.progress[p.number]?.status);
+  } else if (state.filter === 'unread') {
+    visible = visible.filter(p => !state.progress[p.number]?.status);
+  } else if (state.filter === 'affects-you') {
+    visible = visible.filter(p => getAffectsForProp(p.number).length > 0);
+  } else if (state.filter === 'leaned') {
+    visible = visible.filter(p => state.lean[p.number]);
+  }
+  // Sort: priorities first, then by number
+  visible.sort((a, b) => {
+    const ap = priorities.includes(a.number) ? 0 : 1;
+    const bp = priorities.includes(b.number) ? 0 : 1;
+    if (ap !== bp) return ap - bp;
+    return a.number - b.number;
+  });
+  if (visible.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 32px; font-family: var(--serif); font-style: italic; color: var(--ink-soft);">No propositions match this filter yet.</div>`;
+    return;
+  }
+  // Update filter button label dynamically
+  const filterPriority = document.getElementById('filterPriority');
+  if (filterPriority) {
+    filterPriority.textContent = state.interests.length > 0 ? '★ For you' : 'Quick start (3)';
+  }
+  visible.forEach(prop => {
+    const card = document.createElement('button');
+    const progress = state.progress[prop.number]?.status;
+    const lean = state.lean[prop.number];
+    let cls = 'prop-card';
+    if (progress === 'got-it') cls += ' reviewed';
+    if (progress === 'confused') cls += ' confused';
+    if (priorities.includes(prop.number)) cls += ' is-priority';
+    card.className = cls;
+    card.onclick = () => navigate('ballot', prop.number);
+    const marker = progress === 'got-it' ? '✓ Got it' :
+                   progress === 'confused' ? '? Confused' :
+                   progress === 'tell-more' ? '→ Revisit' : '';
+    const affects = getAffectsForProp(prop.number);
+    const affectsHtml = affects.length > 0
+      ? affects.map(a => `<span class="affects-you-badge">★ ${escapeHtml(a)}</span>`).join('')
+      : '';
+    const leanLabel = lean === 'yes' ? 'Lean Yes' : lean === 'no' ? 'Lean No' : lean === 'unsure' ? 'Unsure' : '';
+    const leanHtml = lean ? `<span class="lean-marker ${lean}">${leanLabel}</span>` : '';
+    card.innerHTML = `
+      <div class="prop-number">PROPOSITION ${prop.number}</div>
+      <h3>${escapeHtml(prop.title)}</h3>
+      <p>${escapeHtml(prop.summary.split('.')[0])}.</p>
+      <span class="topic-tag">${escapeHtml(prop.topic)}</span>
+      ${affectsHtml ? '<div style="margin-top: 4px;">' + affectsHtml + '</div>' : ''}
+      ${marker ? `<span class="progress-marker">${marker}</span>` : ''}
+      ${leanHtml}
+    `;
+    grid.appendChild(card);
+  });
+}
+function setFilter(f) {
+  state.filter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === f);
+  });
+  renderPropGrid();
+}
+
+function renderPriorityGrid() {
+  const grid = document.getElementById('priorityGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const priorityNums = getPriorityProps();
+  const priorities = priorityNums.map(n => PROPOSITIONS.find(p => p.number === n)).filter(Boolean);
+
+  // Update heading & subtitle based on whether user has interests
+  const heading = document.getElementById('priorityHeading');
+  const subtitle = document.getElementById('prioritySubtitle');
+  const badge = document.getElementById('priorityBadge');
+  if (heading && subtitle && badge) {
+    if (state.interests.length > 0) {
+      const labels = state.interests.map(i => INTEREST_LABELS[i].toLowerCase()).join(', ');
+      heading.textContent = 'Based on what you care about, start here.';
+      subtitle.textContent = `Three propositions most relevant to: ${labels}. Read these first, then come back for the rest.`;
+      badge.textContent = '★ for you';
+    } else {
+      heading.textContent = 'New to ballots? Read these first.';
+      subtitle.textContent = "If you've never read a ballot before, the volume can be overwhelming. These three are most directly relevant for college students. Start here, then come back for the rest.";
+      badge.textContent = '★ start here';
+    }
+  }
+
+  priorities.forEach(prop => {
+    const card = document.createElement('button');
+    card.className = 'priority-card';
+    card.onclick = () => navigate('ballot', prop.number);
+    // Pick the most specific reason — the first interest that matches
+    let reason = prop.topic;
+    for (const interest of state.interests) {
+      if ((INTEREST_PROPS[interest] || []).includes(prop.number)) {
+        reason = INTEREST_REASONS[interest];
+        break;
+      }
+    }
+    card.innerHTML = `
+      <div class="num">PROPOSITION ${prop.number}</div>
+      <h4>${escapeHtml(prop.title.split(';')[0])}</h4>
+      <span class="why-tag">${escapeHtml(reason)}</span>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// =========================================================
+// PROP DETAIL
+// =========================================================
+async function showPropDetail(propNum) {
+  const prop = PROPOSITIONS.find(p => p.number === propNum);
+  if (!prop) { showBallotList(); return; }
+  state.currentPropNumber = propNum;
+  document.getElementById('ballot-list').classList.add('hidden');
+  document.getElementById('ballot-detail').classList.remove('hidden');
+
+  document.getElementById('propHeader').innerHTML = `
+    <div class="prop-num-big">CALIFORNIA · NOVEMBER 2024 · PROPOSITION ${prop.number}</div>
+    <h1>${escapeHtml(prop.title)}</h1>
+    <div class="prop-meta">
+      <div class="prop-meta-item"><strong>Topic</strong>${escapeHtml(prop.topic)}</div>
+      <div class="prop-meta-item"><strong>Type</strong>${prop.title.toLowerCase().includes('constitutional') || prop.topic.toLowerCase().includes('constitutional') ? 'Constitutional Amendment' : 'Statute / Bond'}</div>
+    </div>
+  `;
+  document.getElementById('propSourceText').innerHTML = applyGlossary(prop.sourceText);
+  document.getElementById('propCitation').textContent = 'Source: ' + prop.citation;
+  renderImpactList(prop);
+
+  // Endorsements
+  renderEndorsements(prop);
+  // Both Sides preview (truncated for overview)
+  document.getElementById('previewSupport').textContent = truncate(prop.supportText, 220);
+  document.getElementById('previewOppose').textContent = truncate(prop.opposeText, 220);
+
+  // Full arguments
+  document.getElementById('supportText').textContent = prop.supportText;
+  document.getElementById('supportWho').textContent = prop.supportWho;
+  document.getElementById('opposeText').textContent = prop.opposeText;
+  document.getElementById('opposeWho').textContent = prop.opposeWho;
+
+  // Outcome (both inline and tab)
+  ['outcomeCard', 'outcomeCardTab'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('shown', 'passed', 'failed');
+    el.classList.add(prop.outcome);
+  });
+  document.getElementById('outcomeLabel').textContent = prop.outcome === 'passed' ? '✓ PASSED' : '✗ FAILED';
+  document.getElementById('outcomeText').textContent = prop.outcomeText;
+  document.getElementById('voteShare').textContent = prop.voteShare;
+  document.getElementById('outcomeLabelTab').textContent = prop.outcome === 'passed' ? '✓ PASSED' : '✗ FAILED';
+  document.getElementById('outcomeTextTab').textContent = prop.outcomeText;
+  document.getElementById('voteShareTab').textContent = prop.voteShare;
+  renderVoteBar(prop, 'voteBar');
+  renderVoteBar(prop, 'voteBarTab');
+
+  switchTab('overview');
+  renderProgressStrip();
+  checkTabOverflow();
+
+  // Reset followup
+  document.getElementById('followupAnswer').classList.add('empty');
+  document.getElementById('followupAnswer').textContent = '';
+  if (document.getElementById('followupInput')) document.getElementById('followupInput').value = '';
+  renderSuggestedFollowups();
+
+  // Reset tell-more (will reshow if user has prior data or clicks button)
+  document.getElementById('tellMoreContainer').classList.add('hidden');
+
+  updateProgressButtons();
+  updateLeanButtons();
+  updatePropNav();
+
+  await generatePlainEnglish(prop);
+
+  window.history.replaceState(null, '', '#/ballot/' + propNum);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgressButtons() {
+  const progress = state.progress[state.currentPropNumber]?.status;
+  ['got-it', 'confused', 'tell-more'].forEach(s => {
+    const btn = document.getElementById('btn-' + s);
+    btn.classList.toggle('selected', progress === s);
+    btn.classList.toggle(s, progress === s);
+  });
+  // Show clear button only if there's a status to clear
+  document.getElementById('btn-clear-prop').style.visibility = progress ? 'visible' : 'hidden';
+}
+function updateLeanButtons() {
+  const lean = state.lean[state.currentPropNumber];
+  document.querySelectorAll('.lean-btn[data-lean]').forEach(btn => {
+    const isSelected = btn.dataset.lean === lean;
+    btn.classList.toggle('selected', isSelected);
+    ['yes', 'no', 'unsure'].forEach(c => btn.classList.toggle(c, btn.dataset.lean === c && isSelected));
+  });
+}
+function updatePropNav() {
+  const idx = PROPOSITIONS.findIndex(p => p.number === state.currentPropNumber);
+  document.getElementById('prevPropBtn').disabled = idx <= 0;
+  document.getElementById('nextPropBtn').disabled = idx >= PROPOSITIONS.length - 1;
+}
+function navigateProp(direction) {
+  const idx = PROPOSITIONS.findIndex(p => p.number === state.currentPropNumber);
+  const newIdx = idx + direction;
+  if (newIdx >= 0 && newIdx < PROPOSITIONS.length) {
+    navigate('ballot', PROPOSITIONS[newIdx].number);
+  }
+}
+function setProgress(status) {
+  state.progress[state.currentPropNumber] = { status, timestamp: Date.now() };
+  localStorage.setItem('vc_progress', JSON.stringify(state.progress));
+  updateProgressButtons();
+  // If user clicked "Tell me more", actually fetch / show tell-me-more content
+  if (status === 'tell-more') {
+    showTellMore();
+  }
+}
+function clearProgress() {
+  delete state.progress[state.currentPropNumber];
+  localStorage.setItem('vc_progress', JSON.stringify(state.progress));
+  updateProgressButtons();
+  // Hide tell-more if it was shown
+  document.getElementById('tellMoreContainer').classList.add('hidden');
+}
+function setLean(lean) {
+  if (lean === null) {
+    delete state.lean[state.currentPropNumber];
+  } else {
+    state.lean[state.currentPropNumber] = lean;
+  }
+  localStorage.setItem('vc_lean', JSON.stringify(state.lean));
+  updateLeanButtons();
+}
+function toggleOutcome() { document.getElementById('outcomeCard').classList.toggle('shown'); }
+function toggleOutcomeTab() { document.getElementById('outcomeCardTab').classList.toggle('shown'); }
+
+// =========================================================
+// PARTISAN-LANGUAGE GUARDRAIL
+// =========================================================
+const PARTISAN_PHRASES = [
+  'you should vote', 'should vote for', 'should vote against',
+  'vote for', 'vote against', 'vote yes', 'vote no',
+  'i recommend', 'we recommend', 'i suggest you',
+  'the right choice', 'the best choice', 'the correct choice',
+  'obviously', 'clearly the better', 'no one should',
+  'everyone should', 'must support', 'must oppose',
+  'is the right thing to do', 'is wrong', 'is morally',
+  'progressives should', 'conservatives should',
+  'a no-brainer', 'common sense vote',
+];
+function checkPartisanLanguage(text) {
+  const lower = text.toLowerCase();
+  const caught = [];
+  PARTISAN_PHRASES.forEach(phrase => {
+    if (lower.includes(phrase) && !caught.includes(phrase)) caught.push(phrase);
+  });
+  return caught;
+}
+
+// =========================================================
+// CLAUDE: PLAIN ENGLISH
+// =========================================================
+async function generatePlainEnglish(prop) {
+  const box = document.getElementById('plainEnglishBox');
+  const loading = document.getElementById('explanationLoading');
+  const flag = document.getElementById('partisanFlag');
+  flag.classList.add('hidden');
+  if (!state.apiKey) {
+    box.classList.remove('hidden');
+    loading.classList.add('hidden');
+    document.getElementById('plainEnglishText').textContent = prop.plainEnglish;
+    return;
+  }
+  box.classList.add('hidden');
+  loading.classList.remove('hidden');
+  startLoadingMessages();
+  const systemPrompt = `You are explaining a California ballot proposition in plain, neutral English to a voter who has not seen it before. Constraints: 4-6 sentences. Stick strictly to what the proposition does — do not include arguments for or against, do not predict outcomes, do not use directive language ("you should," "vote for," "the right choice"). Do not use the words "should," "must," "obviously," "clearly," or any phrase that tells the reader how to vote. Use specific numbers from the source text. Avoid jargon. Write at an 8th-grade reading level.`;
+  const userPrompt = `Proposition ${prop.number}: ${prop.title}\nOfficial summary text:\n${prop.sourceText}\nExplain what this proposition does, in plain English, neutrally.`;
+  let attempts = 0, response = '', caught = [];
+  while (attempts < 3) {
+    attempts++;
+    try {
+      const apiResp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': state.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: 'claude-sonnet-4-5-20250929', max_tokens: 600, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] }),
+      });
+      if (!apiResp.ok) throw new Error(await apiResp.text());
+      const data = await apiResp.json();
+      response = data.content[0].text;
+      caught = checkPartisanLanguage(response);
+      if (caught.length === 0) break;
+    } catch (e) {
+      console.error(e);
+      stopLoadingMessages();
+      loading.classList.add('hidden');
+      box.classList.remove('hidden');
+      document.getElementById('plainEnglishText').textContent = prop.plainEnglish + '\n\n(API call failed; showing pre-written explanation.)';
+      return;
+    }
+  }
+  stopLoadingMessages();
+  loading.classList.add('hidden');
+  box.classList.remove('hidden');
+  document.getElementById('plainEnglishText').textContent = response;
+  if (caught.length > 0) {
+    flag.classList.remove('hidden');
+    flag.innerHTML = `<strong>Partisan-language audit caught:</strong> "${caught.join('", "')}". The explanation was regenerated ${attempts - 1} time${attempts === 2 ? '' : 's'} but some directive language remained. Read carefully.`;
+  }
+}
+
+// =========================================================
+// TELL ME MORE — fires when user clicks "Tell me more" progress button
+// In demo mode, shows the canned tellMeMore from data.
+// With API key, generates a fresh deeper-context response.
+// =========================================================
+async function showTellMore() {
+  const prop = PROPOSITIONS.find(p => p.number === state.currentPropNumber);
+  if (!prop) return;
+  const container = document.getElementById('tellMoreContainer');
+  const textEl = document.getElementById('tellMoreText');
+  container.classList.remove('hidden');
+
+  // Check cache
+  const cacheKey = `${prop.number}_${state.apiKey ? 'live' : 'demo'}`;
+  if (state.cachedTellMore[cacheKey]) {
+    textEl.textContent = state.cachedTellMore[cacheKey];
+    return;
+  }
+
+  if (!state.apiKey) {
+    textEl.textContent = prop.tellMeMore;
+    state.cachedTellMore[cacheKey] = prop.tellMeMore;
+    localStorage.setItem('vc_tellmore_cache', JSON.stringify(state.cachedTellMore));
+    return;
+  }
+
+  textEl.textContent = 'Looking deeper...';
+  const systemPrompt = `You are giving deeper context on a California ballot proposition to a voter who already read the basic summary. Your job: surface the 2-3 most important facts, caveats, or context that a basic summary would miss. Stay strictly neutral — do not advocate, do not use directive language ("should," "must," "vote for/against," "obviously," "clearly"). Focus on facts: who's affected, historical context, fiscal nuances, related laws, what the measure does NOT do (when relevant). 4-6 sentences. Plain language, no jargon.`;
+  const userPrompt = `Proposition ${prop.number}: ${prop.title}\n\nOfficial summary:\n${prop.sourceText}\n\nArguments for: ${prop.supportText}\n\nArguments against: ${prop.opposeText}\n\nGive deeper context — what would a careful voter need to know that the basic summary doesn't say? Be neutral and factual.`;
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': state.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-5-20250929', max_tokens: 700, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] }),
+    });
+    if (!resp.ok) throw new Error(await resp.text());
+    const data = await resp.json();
+    const text = data.content[0].text;
+    const caught = checkPartisanLanguage(text);
+    let display = text;
+    if (caught.length > 0) {
+      display += `\n\n[Audit flag: response contained "${caught.join('", "')}". Read with caution.]`;
+    }
+    textEl.textContent = display;
+    state.cachedTellMore[cacheKey] = display;
+    localStorage.setItem('vc_tellmore_cache', JSON.stringify(state.cachedTellMore));
+  } catch (e) {
+    console.error(e);
+    textEl.textContent = prop.tellMeMore + '\n\n(Live API call failed; showing pre-written context.)';
+  }
+}
+
+// =========================================================
+// CLAUDE: FOLLOWUP Q&A
+// =========================================================
+function renderSuggestedFollowups() {
+  const wrap = document.getElementById('suggestedFollowups');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  SUGGESTED_FOLLOWUPS.forEach(q => {
+    const btn = document.createElement('button');
+    btn.className = 'suggested-btn';
+    btn.textContent = q;
+    btn.onclick = () => {
+      document.getElementById('followupInput').value = q;
+      submitFollowup();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+async function submitFollowup() {
+  const q = document.getElementById('followupInput').value.trim();
+  if (!q) return;
+  const prop = PROPOSITIONS.find(p => p.number === state.currentPropNumber);
+  const answerEl = document.getElementById('followupAnswer');
+  answerEl.classList.remove('empty');
+  answerEl.textContent = 'Thinking...';
+  if (!state.apiKey) {
+    answerEl.textContent = `Live follow-ups need an API key (footer link → "Use your own API key"). In demo mode, try external sources for follow-up questions:\n\n• calmatters.org/california-voter-guide-2024/\n• lao.ca.gov\n• lwvc.org\n\nYour question was: "${q}"`;
+    return;
+  }
+  const systemPrompt = `You are answering a follow-up question about a California ballot proposition. Keep it short (2-4 sentences). Be neutral. Do not tell the reader how to vote or use directive language ("should," "must," "vote for/against," "obviously"). If the question asks for your opinion or a recommendation, decline politely and explain that you provide explanations, not recommendations. Stick to what the source text and arguments say. Cite the source ("according to the LAO," "supporters say," "opponents say") when possible.`;
+  const userPrompt = `Proposition ${prop.number}: ${prop.title}\n\nSource text:\n${prop.sourceText}\n\nSupporters say: ${prop.supportText}\n\nOpponents say: ${prop.opposeText}\n\nUser's follow-up question: ${q}\n\nAnswer neutrally.`;
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': state.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-5-20250929', max_tokens: 500, system: systemPrompt, messages: [{ role: 'user', content: userPrompt }] }),
+    });
+    if (!resp.ok) throw new Error(await resp.text());
+    const data = await resp.json();
+    const text = data.content[0].text;
+    const caught = checkPartisanLanguage(text);
+    let display = text;
+    if (caught.length > 0) {
+      display += `\n\n[Audit flag: response contained directive language: "${caught.join('", "')}". Read with caution.]`;
+    }
+    answerEl.textContent = display;
+  } catch (e) {
+    console.error(e);
+    answerEl.textContent = 'API call failed: ' + e.message;
+  }
+}
+
+// =========================================================
+// LOADING MESSAGES
+// =========================================================
+let loadingInterval = null;
+const LOADING_MESSAGES = [
+  'Reading the official text...',
+  'Drafting a plain-English explanation...',
+  'Running the partisan-language audit...',
+  'Almost there...',
+];
+function startLoadingMessages() {
+  const el = document.getElementById('loadingText');
+  if (!el) return;
+  let idx = 0;
+  el.textContent = LOADING_MESSAGES[0];
+  loadingInterval = setInterval(() => {
+    idx = (idx + 1) % LOADING_MESSAGES.length;
+    el.style.opacity = '0';
+    setTimeout(() => { el.textContent = LOADING_MESSAGES[idx]; el.style.opacity = '1'; }, 200);
+  }, 1800);
+}
+function stopLoadingMessages() {
+  if (loadingInterval) clearInterval(loadingInterval);
+  loadingInterval = null;
+}
+
+// =========================================================
+// SUMMARY PAGE
+// =========================================================
+function renderSummary() {
+  const list = document.getElementById('summaryList');
+  list.innerHTML = '';
+  PROPOSITIONS.forEach(prop => {
+    const status = state.progress[prop.number]?.status;
+    const lean = state.lean[prop.number];
+    const statusLabel = status === 'got-it' ? 'I get this' :
+                        status === 'confused' ? "I'm confused" :
+                        status === 'tell-more' ? 'Want to revisit' : 'Not yet reviewed';
+    const statusClass = status || 'unmarked';
+    const leanLabel = lean === 'yes' ? 'Lean Yes' : lean === 'no' ? 'Lean No' : lean === 'unsure' ? 'Unsure' : '';
+    const leanHtml = lean ? `<span class="lean-pill ${lean}">${leanLabel}</span>` : '';
+    const row = document.createElement('div');
+    row.className = 'summary-row';
+    row.innerHTML = `
+      <div class="left">
+        <div class="prop-num">PROPOSITION ${prop.number}</div>
+        <div class="prop-title">${escapeHtml(prop.title)}</div>
+      </div>
+      <div class="right">
+        ${leanHtml}
+        <span class="status ${statusClass}">${escapeHtml(statusLabel)}</span>
+      </div>
+    `;
+    row.style.cursor = 'pointer';
+    row.onclick = () => navigate('ballot', prop.number);
+    list.appendChild(row);
+  });
+}
+
+// =========================================================
+// TABS / PROGRESS STRIP / VOTE BAR
+// =========================================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => {
+    c.classList.toggle('active', c.id === 'tab-' + tab);
+  });
+}
+function checkTabOverflow() {
+  const wrap = document.querySelector('.tab-wrap');
+  const bar = document.getElementById('tabBar');
+  if (!wrap || !bar) return;
+  setTimeout(() => {
+    const hasOverflow = bar.scrollWidth > bar.clientWidth + 4;
+    wrap.classList.toggle('has-overflow', hasOverflow);
+  }, 50);
+}
+window.addEventListener('resize', checkTabOverflow);
+
+function renderProgressStrip() {
+  const strip = document.getElementById('propProgressStrip');
+  if (!strip) return;
+  strip.innerHTML = '';
+  PROPOSITIONS.forEach(p => {
+    const cell = document.createElement('button');
+    const status = state.progress[p.number]?.status;
+    let cls = 'strip-cell';
+    if (p.number === state.currentPropNumber) cls += ' current';
+    else if (status) cls += ' ' + status;
+    cell.className = cls;
+    cell.title = `Prop ${p.number}: ${p.title}`;
+    cell.onclick = () => navigate('ballot', p.number);
+    strip.appendChild(cell);
+  });
+}
+function renderVoteBar(prop, targetId) {
+  const bar = document.getElementById(targetId);
+  if (!bar) return;
+  const match = prop.voteShare.match(/(\d+(?:\.\d+)?)% Yes.*?(\d+(?:\.\d+)?)% No/);
+  if (!match) { bar.innerHTML = ''; return; }
+  const yes = parseFloat(match[1]);
+  const no = parseFloat(match[2]);
+  const yesColor = prop.outcome === 'passed' ? 'var(--green)' : 'var(--ink-faint)';
+  const noColor = prop.outcome === 'failed' ? 'var(--oxblood)' : 'var(--ink-faint)';
+  bar.innerHTML = `
+    <div style="font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px;">Vote share</div>
+    <div style="display: flex; height: 28px; border: 2px solid var(--ink); background: var(--paper);">
+      <div style="width: ${yes}%; background: ${yesColor}; display: flex; align-items: center; justify-content: flex-start; padding-left: 10px; color: var(--paper); font-family: var(--sans); font-size: 13px; font-weight: 700;">${yes}% Yes</div>
+      <div style="width: ${no}%; background: ${noColor}; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: var(--paper); font-family: var(--sans); font-size: 13px; font-weight: 700;">No ${no}%</div>
+    </div>
+  `;
+}
+
+// =========================================================
+// IMPACT
+// =========================================================
+function renderImpactList(prop) {
+  const list = document.getElementById('impactList');
+  if (!list) return;
+  list.innerHTML = '';
+  if (!prop.whyItMatters || prop.whyItMatters.length === 0) {
+    list.innerHTML = '<p style="font-style: italic; color: var(--ink-faint);">No impact summary available for this proposition.</p>';
+    return;
+  }
+  prop.whyItMatters.forEach(row => {
+    const div = document.createElement('div');
+    div.className = 'impact-row';
+    div.innerHTML = `<div class="who">${escapeHtml(row.who)}</div><div class="what">${applyGlossary(escapeHtml(row.what))}</div>`;
+    list.appendChild(div);
+  });
+}
+
+// =========================================================
+// GLOSSARY
+// =========================================================
+let _glossPattern = null;
+function getGlossPattern() {
+  if (_glossPattern) return _glossPattern;
+  const keys = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+  const escaped = keys.map(k => k.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&'));
+  _glossPattern = new RegExp('\\b(' + escaped.join('|') + ')\\b', 'gi');
+  return _glossPattern;
+}
+function applyGlossary(htmlOrText) {
+  const pattern = getGlossPattern();
+  const seen = new Set();
+  return htmlOrText.replace(pattern, (match) => {
+    const key = match.toLowerCase();
+    if (seen.has(key)) return match;
+    seen.add(key);
+    const def = GLOSSARY[key];
+    if (!def) return match;
+    return `<span class="gloss" data-term="${escapeHtml(match)}" tabindex="0" onclick="showGlossPopup(this, event)" onmouseenter="showGlossPopup(this, event)" onmouseleave="hideGlossPopup(this)" onfocus="showGlossPopup(this, event)" onblur="hideGlossPopup(this)">${match}</span>`;
+  });
+}
+function showGlossPopup(el, evt) {
+  if (evt && evt.stopPropagation) evt.stopPropagation();
+  hideAllGlossPopups();
+  const term = el.dataset.term;
+  const def = GLOSSARY[term.toLowerCase()];
+  if (!def) return;
+  const popup = document.createElement('span');
+  popup.className = 'gloss-popup';
+  popup.innerHTML = `<span class="term">${escapeHtml(term)}</span>${escapeHtml(def)}`;
+  el.appendChild(popup);
+}
+function hideGlossPopup(el) {
+  const popup = el.querySelector('.gloss-popup');
+  if (popup) popup.remove();
+}
+function hideAllGlossPopups() {
+  document.querySelectorAll('.gloss-popup').forEach(p => p.remove());
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.classList || !e.target.classList.contains('gloss')) hideAllGlossPopups();
+});
+
+// =========================================================
+// WELCOME
+// =========================================================
+function showWelcome() {
+  document.getElementById('welcomeScreen').classList.remove('hidden');
+  document.querySelector('nav.top-nav').style.display = 'none';
+  document.querySelector('.container').style.display = 'none';
+  // Pre-mark already-saved interests
+  document.querySelectorAll('.interest-option').forEach(b => b.classList.remove('selected'));
+  state.interests.forEach(i => {
+    const btn = document.querySelector(`.interest-option[data-interest="${i}"]`);
+    if (btn) btn.classList.add('selected');
+  });
+}
+function hideWelcome() {
+  document.getElementById('welcomeScreen').classList.add('hidden');
+  document.querySelector('nav.top-nav').style.display = '';
+  document.querySelector('.container').style.display = '';
+}
+function toggleInterest(interest) {
+  const btn = document.querySelector(`.interest-option[data-interest="${interest}"]`);
+  if (!btn) return;
+  btn.classList.toggle('selected');
+  if (btn.classList.contains('selected')) {
+    if (!state.interests.includes(interest)) state.interests.push(interest);
+  } else {
+    state.interests = state.interests.filter(i => i !== interest);
+  }
+  localStorage.setItem('vc_interests', JSON.stringify(state.interests));
+}
+function finishWelcome() {
+  state.welcomeSeen = true;
+  localStorage.setItem('vc_welcome_seen', 'true');
+  localStorage.setItem('vc_interests', JSON.stringify(state.interests));
+  hideWelcome();
+  renderPriorityGrid();
+  if (state.interests.length > 0) {
+    navigate('ballot');
+    handleRoute();
+  } else {
+    handleRoute();
+  }
+}
+function skipWelcome() {
+  state.interests = [];
+  state.welcomeSeen = true;
+  localStorage.setItem('vc_welcome_seen', 'true');
+  localStorage.setItem('vc_interests', '[]');
+  hideWelcome();
+  renderPriorityGrid();
+  handleRoute();
+}
+function reopenWelcome() {
+  document.querySelectorAll('.interest-option').forEach(b => b.classList.remove('selected'));
+  state.interests.forEach(i => {
+    const btn = document.querySelector(`.interest-option[data-interest="${i}"]`);
+    if (btn) btn.classList.add('selected');
+  });
+  showWelcome();
+}
+function getAffectsForProp(propNum) {
+  const matched = [];
+  state.interests.forEach(interest => {
+    if (INTEREST_PROPS[interest] && INTEREST_PROPS[interest].includes(propNum)) {
+      matched.push(INTEREST_LABELS[interest]);
+    }
+  });
+  return matched;
+}
+
+// =========================================================
+// HELPERS
+// =========================================================
+function escapeHtml(s) {
+  if (typeof s !== 'string') return '';
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+function truncate(s, n) {
+  if (!s || s.length <= n) return s;
+  // Find last space within range
+  const cutoff = s.lastIndexOf(' ', n);
+  return s.slice(0, cutoff > 0 ? cutoff : n) + '…';
+}
+
+
+
+// =========================================================
+// ENDORSEMENTS — render grid grouped by category
+// =========================================================
+const ENDORSEMENT_CATEGORIES = [
+  { key: 'media', label: 'Editorial boards' },
+  { key: 'party', label: 'Political parties' },
+  { key: 'government', label: 'Officials & government bodies' },
+  { key: 'advocacy', label: 'Advocacy organizations' },
+  { key: 'labor', label: 'Labor unions' },
+  { key: 'business', label: 'Business / industry' },
+];
+function renderEndorsements(prop) {
+  const grid = document.getElementById('endorsementGrid');
+  const counts = document.getElementById('endorsementCounts');
+  if (!grid || !counts) return;
+  grid.innerHTML = '';
+  counts.innerHTML = '';
+  if (!prop.endorsements || prop.endorsements.length === 0) {
+    grid.innerHTML = '<p style="font-style: italic; color: var(--ink-faint);">No endorsement data available for this proposition.</p>';
+    return;
+  }
+  const yes = prop.endorsements.filter(e => e.position === 'yes').length;
+  const no = prop.endorsements.filter(e => e.position === 'no').length;
+  const noPos = prop.endorsements.filter(e => e.position === 'no-position').length;
+  counts.innerHTML = `
+    <span class="endorsement-count yes">${yes} Yes</span>
+    <span class="endorsement-count no">${no} No</span>
+    ${noPos > 0 ? `<span class="endorsement-count no-position">${noPos} No position</span>` : ''}
+  `;
+  ENDORSEMENT_CATEGORIES.forEach(cat => {
+    const inCat = prop.endorsements.filter(e => e.category === cat.key);
+    if (inCat.length === 0) return;
+    const section = document.createElement('div');
+    section.className = 'endorsement-category';
+    let rowsHtml = '';
+    inCat.forEach(e => {
+      const posLabel = e.position === 'yes' ? 'YES' : e.position === 'no' ? 'NO' : 'NO POSITION';
+      rowsHtml += `
+        <div class="endorsement-row">
+          <span class="endorsement-source">${escapeHtml(e.source)}</span>
+          <span class="endorsement-pill ${e.position}">${posLabel}</span>
+        </div>
+      `;
+    });
+    section.innerHTML = `
+      <div class="endorsement-category-label">${escapeHtml(cat.label)}</div>
+      ${rowsHtml}
+    `;
+    grid.appendChild(section);
+  });
+}
+
+// =========================================================
+// BALLOT SCOPE — county picker + full ballot view
+// =========================================================
+function renderHomeBallotScope() {
+  const wrap = document.getElementById('homeBallotScope');
+  if (!wrap) return;
+  if (!state.county) {
+    wrap.innerHTML = `
+      <div class="county-picker-card">
+        <div class="badge">★ make it personal</div>
+        <h3>What county do you vote in?</h3>
+        <p>Your ballot has way more than just state propositions — federal races, local measures, school board, judges. Tell us your county and we'll show you what's actually on YOUR ballot. <strong style="color: var(--ink); font-weight: 600;">We don't ask for your address.</strong> County only.</p>
+        <div class="county-options" id="countyOptions"></div>
+        <p style="font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--ink-faint); margin-top: 6px;">Your selection saves only in this browser.</p>
+      </div>
+    `;
+    renderCountyOptions('countyOptions');
+  } else {
+    const c = COUNTIES[state.county];
+    wrap.innerHTML = `
+      <div class="ballot-scope">
+        <div class="header">
+          <div>
+            <h3>Your ballot in ${escapeHtml(c.name)}</h3>
+            <div style="font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-faint);">${escapeHtml(c.pop)}</div>
+          </div>
+          <button class="change-county" onclick="changeCounty()">change county</button>
+        </div>
+        ${c.note ? `<p style="font-family: var(--serif); font-size: 14px; color: var(--ink-soft); font-style: italic; margin-bottom: 12px;">${escapeHtml(c.note)}</p>` : ''}
+        ${renderRaceGroups(c.races)}
+        <div class="scope-actions">
+          <a class="btn-primary" style="text-decoration: none;" href="${escapeHtml(c.sampleBallotLink)}" target="_blank" rel="noopener">Open county elections site →</a>
+          <button class="secondary" onclick="navigate('ballot')">Walk through state props</button>
+        </div>
+        <p class="scope-note">${escapeHtml(c.sampleBallotLabel)} — for your specific districts and the candidates on your ballot, the official sample ballot is the source of truth.</p>
+      </div>
+    `;
+  }
+}
+function renderBallotPageScope() {
+  const wrap = document.getElementById('ballotPageScope');
+  if (!wrap) return;
+  if (!state.county) {
+    wrap.innerHTML = `
+      <div class="county-picker-card" style="margin-top: 0;">
+        <div class="badge">★ pick your county</div>
+        <h3>See your full ballot, not just state props</h3>
+        <p>Pick the California county where you vote. We'll show you the full structure of your ballot — federal races, local measures, school board, judges. <strong style="color: var(--ink); font-weight: 600;">No address needed.</strong></p>
+        <div class="county-options" id="ballotCountyOptions"></div>
+      </div>
+    `;
+    renderCountyOptions('ballotCountyOptions');
+  } else {
+    const c = COUNTIES[state.county];
+    wrap.innerHTML = `
+      <div class="ballot-scope" style="margin-top: 0;">
+        <div class="header">
+          <div>
+            <h3>Your ballot in ${escapeHtml(c.name)}</h3>
+            <div style="font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--ink-faint);">${escapeHtml(c.pop)}</div>
+          </div>
+          <button class="change-county" onclick="changeCounty()">change county</button>
+        </div>
+        ${c.note ? `<p style="font-family: var(--serif); font-size: 14px; color: var(--ink-soft); font-style: italic; margin-bottom: 12px;">${escapeHtml(c.note)}</p>` : ''}
+        ${renderRaceGroups(c.races)}
+        <div class="scope-actions">
+          <a class="btn-primary" style="text-decoration: none;" href="${escapeHtml(c.sampleBallotLink)}" target="_blank" rel="noopener">Open county elections site →</a>
+        </div>
+        <p class="scope-note">${escapeHtml(c.sampleBallotLabel)}.</p>
+      </div>
+    `;
+  }
+}
+function renderRaceGroups(groups) {
+  if (!groups || groups.length === 0) return '';
+  return groups.map(g => `
+    <div class="race-group">
+      <div class="race-label">${escapeHtml(g.type)}</div>
+      <ul class="race-items">
+        ${g.items.map(item => `<li>${item}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+function renderCountyOptions(targetId) {
+  const wrap = document.getElementById(targetId);
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  Object.entries(COUNTIES).forEach(([id, c]) => {
+    const btn = document.createElement('button');
+    btn.className = 'county-option' + (state.county === id ? ' selected' : '');
+    btn.onclick = () => setCounty(id);
+    btn.innerHTML = `${escapeHtml(c.name)}<span class="pop">${escapeHtml(c.pop)}</span>`;
+    wrap.appendChild(btn);
+  });
+}
+function setCounty(countyId) {
+  state.county = countyId;
+  localStorage.setItem('vc_county', countyId);
+  renderHomeBallotScope();
+  renderBallotPageScope();
+  renderHomePrepStatus();
+  renderDashboard();
+}
+function changeCounty() {
+  state.county = '';
+  localStorage.removeItem('vc_county');
+  renderHomeBallotScope();
+  renderBallotPageScope();
+  renderHomePrepStatus();
+  renderDashboard();
+}
+
+// =========================================================
+// PREP CHECKLIST
+// =========================================================
+function renderPrepChecklist() {
+  const list = document.getElementById('prepChecklist');
+  const progress = document.getElementById('prepProgress');
+  if (!list || !progress) return;
+  list.innerHTML = '';
+  const doneCount = PREP_CHECKLIST.filter(item => state.prepDone[item.id]).length;
+  const total = PREP_CHECKLIST.length;
+  const pct = Math.round((doneCount / total) * 100);
+  progress.innerHTML = `
+    <div class="num">${doneCount}/${total}</div>
+    <div class="text"><strong>${doneCount === total ? "You're ready to vote." : doneCount === 0 ? "Let's get you ready to vote." : "Keep going."}</strong> ${doneCount === total ? "Every box checked." : `${total - doneCount} step${total - doneCount === 1 ? '' : 's'} to go.`}</div>
+    <div class="bar"><div class="bar-fill" style="width: ${pct}%;"></div></div>
+  `;
+  PREP_CHECKLIST.forEach(item => {
+    const done = !!state.prepDone[item.id];
+    const div = document.createElement('div');
+    div.className = 'checklist-item' + (done ? ' done' : '');
+    let actionsHtml = '';
+    item.actions.forEach(a => {
+      if (a.internal) {
+        if (a.mark) {
+          actionsHtml += `<button class="${a.primary ? '' : 'sec'}" onclick="togglePrepDone('${item.id}')">${escapeHtml(a.label)}</button>`;
+        } else {
+          actionsHtml += `<a class="${a.primary ? '' : 'secondary'}" href="${escapeHtml(a.url)}">${escapeHtml(a.label)}</a>`;
+        }
+      } else {
+        actionsHtml += `<a class="${a.primary ? '' : 'secondary'}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">${escapeHtml(a.label)} ↗</a>`;
+      }
+    });
+    div.innerHTML = `
+      <div class="item-header">
+        <button class="check-box" onclick="togglePrepDone('${item.id}')" aria-label="Mark ${escapeHtml(item.title)} done">${done ? '✓' : ''}</button>
+        <div class="item-content">
+          <h4>${escapeHtml(item.title)}</h4>
+          <p class="why">${escapeHtml(item.why)}</p>
+        </div>
+      </div>
+      <div class="actions">${actionsHtml}</div>
+      ${item.deadline ? `<p class="deadline-note"><strong>Heads up:</strong> ${escapeHtml(item.deadline)}</p>` : ''}
+    `;
+    list.appendChild(div);
+  });
+}
+function togglePrepDone(id) {
+  if (state.prepDone[id]) {
+    delete state.prepDone[id];
+  } else {
+    state.prepDone[id] = true;
+  }
+  localStorage.setItem('vc_prep_done', JSON.stringify(state.prepDone));
+  renderPrepChecklist();
+  renderHomePrepStatus();
+}
+function renderHomePrepStatus() {
+  const wrap = document.getElementById('homePrepStatus');
+  if (!wrap) return;
+  const doneCount = PREP_CHECKLIST.filter(item => state.prepDone[item.id]).length;
+  const total = PREP_CHECKLIST.length;
+  if (doneCount === 0) {
+    wrap.innerHTML = `
+      <div class="prep-status-mini">
+        <div class="icon">📋</div>
+        <div class="text">Reading propositions is half the prep. <strong>Are you registered? Do you know where to vote?</strong> The voter prep checklist takes 5 minutes.</div>
+        <button onclick="navigate('prep')">Open prep checklist →</button>
+      </div>
+    `;
+  } else if (doneCount < total) {
+    wrap.innerHTML = `
+      <div class="prep-status-mini">
+        <div class="icon">📋</div>
+        <div class="text">You've completed <strong>${doneCount} of ${total}</strong> voter prep steps. Keep going.</div>
+        <button onclick="navigate('prep')">Continue prep →</button>
+      </div>
+    `;
+  } else {
+    wrap.innerHTML = `
+      <div class="prep-status-mini" style="border-left-color: var(--green); background: var(--green-bg);">
+        <div class="icon">✓</div>
+        <div class="text"><strong>You're prep-complete</strong> — all ${total} voter prep steps checked off.</div>
+        <button onclick="navigate('prep')">Review</button>
+      </div>
+    `;
+  }
+}
+
+
+
+// =========================================================
+// DASHBOARD — new home page status grid + next-step card
+// =========================================================
+function renderDashboard() {
+  const wrap = document.getElementById('dashboardRoot');
+  if (!wrap) return;
+  const reviewedCount = Object.keys(state.progress).filter(k => state.progress[k].status).length;
+  const leanCount = Object.keys(state.lean).length;
+  const prepDoneCount = PREP_CHECKLIST.filter(item => state.prepDone[item.id]).length;
+  const totalProps = PROPOSITIONS.length;
+  const totalPrep = PREP_CHECKLIST.length;
+  const countyName = state.county ? COUNTIES[state.county].name : null;
+  // Decide the "next step" — what to nudge the user toward
+  let nextStep;
+  if (!state.county) {
+    nextStep = { title: "Tell us your county", desc: "See everything on YOUR ballot — federal races, local measures, judges — not just state props.", page: 'ballot', label: "Set up my ballot" };
+  } else if (reviewedCount === 0) {
+    nextStep = { title: "Walk through the state propositions", desc: "Plain English, both sides, endorsements. Takes about 15 minutes.", page: 'ballot', label: "Open the propositions" };
+  } else if (reviewedCount < totalProps) {
+    nextStep = { title: "Keep going — " + (totalProps - reviewedCount) + " props left", desc: "You're partway through. Pick up where you left off.", page: 'ballot', label: "Continue" };
+  } else if (prepDoneCount < totalPrep) {
+    nextStep = { title: "Get vote-ready", desc: "Registration, polling place, mail ballot — the practical steps.", page: 'prep', label: "Open voter prep" };
+  } else {
+    nextStep = { title: "You're ready to vote", desc: "Take your printable summary to the polls.", page: 'summary', label: "View my summary" };
+  }
+  const countyVal = countyName || 'Not set';
+  const countyAction = state.county ? 'change' : 'set up';
+  wrap.innerHTML = `
+    <div class="status-grid">
+      <button class="status-card" onclick="navigate('ballot')" aria-label="Set or change county">
+        <div class="status-label">Your county</div>
+        <div class="status-value">${escapeHtml(countyVal)}</div>
+        <div class="status-meta">${countyAction} →</div>
+      </button>
+      <button class="status-card" onclick="navigate('ballot')" aria-label="State propositions reviewed">
+        <div class="status-label">Propositions reviewed</div>
+        <div class="status-value">${reviewedCount}<span class="status-frac"> / ${totalProps}</span></div>
+        <div class="status-bar"><div class="status-bar-fill" style="width: ${Math.round(reviewedCount/totalProps*100)}%"></div></div>
+      </button>
+      <button class="status-card" onclick="navigate('prep')" aria-label="Voter prep progress">
+        <div class="status-label">Voter prep</div>
+        <div class="status-value">${prepDoneCount}<span class="status-frac"> / ${totalPrep}</span></div>
+        <div class="status-bar"><div class="status-bar-fill" style="width: ${Math.round(prepDoneCount/totalPrep*100)}%"></div></div>
+      </button>
+      <button class="status-card" onclick="navigate('summary')" aria-label="Personal leans">
+        <div class="status-label">Leans recorded</div>
+        <div class="status-value">${leanCount}<span class="status-frac"> / ${totalProps}</span></div>
+        <div class="status-meta">view summary →</div>
+      </button>
+    </div>
+    <div class="next-step-card">
+      <div class="ns-label">Next step</div>
+      <h2 class="ns-title">${escapeHtml(nextStep.title)}</h2>
+      <p class="ns-desc">${escapeHtml(nextStep.desc)}</p>
+      <button class="btn btn-primary" onclick="navigate('${nextStep.page}')">${escapeHtml(nextStep.label)} →</button>
+    </div>
+  `;
+}
+
+</script>
+</body>
+</html>
